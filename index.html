@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ilan Uzan · iOS Engineer</title>
+  <meta name="description" content="Ilan Uzan builds iPhone apps end to end. Kesef and DoomPush are live on the App Store; App Store Preflight is his open-source tool that checks apps against every App Review Guideline." />
+  <link rel="canonical" href="https://ilanuzan.dev/" />
+  <meta name="theme-color" content="#05070a" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ilanuzan.dev/" />
+  <meta property="og:title" content="Ilan Uzan · iOS Engineer" />
+  <meta property="og:description" content="Two apps live on the App Store and an open-source tool that checks yours before Apple does." />
+  <meta property="og:image" content="https://ilanuzan.dev/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ilan Uzan · iOS Engineer" />
+  <meta name="twitter:description" content="Two apps live on the App Store and an open-source tool that checks yours before Apple does." />
+  <meta name="twitter:image" content="https://ilanuzan.dev/og.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://ilanuzan.dev/#ilan",
+        "name": "Ilan Uzan",
+        "url": "https://ilanuzan.dev/",
+        "jobTitle": "iOS Engineer",
+        "knowsLanguage": ["en", "fr", "he"],
+        "sameAs": [
+          "https://github.com/ilan-uzan",
+          "https://www.linkedin.com/in/ilan-uzan-646825204",
+          "https://medium.com/@ilanxuzan"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Kesef: Mockups & Screenshots",
+        "operatingSystem": "iOS",
+        "applicationCategory": "DesignApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://apps.apple.com/app/id6763616119",
+        "author": { "@id": "https://ilanuzan.dev/#ilan" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Doompush: Push Up App Blocker",
+        "operatingSystem": "iOS",
+        "applicationCategory": "HealthApplication",
+        "url": "https://apps.apple.com/app/id6809687436",
+        "author": { "@id": "https://ilanuzan.dev/#ilan" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "App Store Preflight",
+        "codeRepository": "https://github.com/ilan-uzan/app-store-preflight",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@id": "https://ilanuzan.dev/#ilan" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#brief">Skip to content</a>
+
+  <!-- ============================================================ BOOT -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-panel boot-top"></div>
+    <div class="boot-panel boot-bottom"></div>
+    <div class="boot-inner">
+      <p class="boot-title">PREFLIGHT · ILANUZAN.DEV</p>
+      <ol class="boot-list">
+        <li data-step="canopy"><span class="boot-box"></span>canopy<i></i><b>closed</b></li>
+        <li data-step="fonts"><span class="boot-box"></span>type<i></i><b>loaded</b></li>
+        <li data-step="gl"><span class="boot-box"></span>webgl<i></i><b>online</b></li>
+        <li data-step="kesef"><span class="boot-box"></span>kesef<i></i><b>live · 1.4.2</b></li>
+        <li data-step="doom"><span class="boot-box"></span>doompush<i></i><b>live · 2.0.2</b></li>
+        <li data-step="checks"><span class="boot-box"></span>checks<i></i><b class="boot-count">0000 / 1774</b></li>
+      </ol>
+      <p class="boot-clear">CLEARED FOR TAKEOFF</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ HUD -->
+  <div class="hud" id="hud" aria-hidden="true">
+    <div class="hud-corner tl"></div><div class="hud-corner tr"></div>
+    <div class="hud-corner bl"></div><div class="hud-corner br"></div>
+
+    <div class="hud-heading">
+      <div class="hud-heading-tape"></div>
+      <div class="hud-heading-caret"></div>
+      <div class="hud-heading-read">HDG <span data-hud="hdg">360</span></div>
+    </div>
+
+    <div class="hud-speed">
+      <div class="hud-tape-ticks" data-tape="speed"></div>
+      <div class="hud-readout"><span data-hud="ias">000</span><small>KT</small></div>
+    </div>
+
+    <div class="hud-alt">
+      <div class="hud-tape-ticks" data-tape="alt"></div>
+      <div class="hud-readout"><span data-hud="alt">00000</span><small>FT</small></div>
+    </div>
+
+    <div class="hud-foot">
+      <span class="hud-sortie" data-hud="sortie">GROUND · ILAN UZAN</span>
+      <span class="hud-clock" data-hud="clock">00:00:00Z</span>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Ilan Uzan, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4v24M12 4v14a8 8 0 0 0 16 0V4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>ilanuzan.dev</span>
+    </a>
+    <button class="cmdk-btn" type="button" data-open-palette aria-label="Open command menu">
+      <kbd>⌘</kbd><kbd>K</kbd>
+    </button>
+  </header>
+
+  <nav class="waypoints" aria-label="Sections">
+    <a href="#brief" data-wpt="brief"><i>00</i><span>Brief</span></a>
+    <a href="#kesef" data-wpt="kesef"><i>01</i><span>Kesef</span></a>
+    <a href="#doompush" data-wpt="doompush"><i>02</i><span>DoomPush</span></a>
+    <a href="#preflight" data-wpt="preflight"><i>03</i><span>Preflight</span></a>
+    <a href="#log" data-wpt="log"><i>04</i><span>Log</span></a>
+    <a href="#contact" data-wpt="contact"><i>05</i><span>Contact</span></a>
+  </nav>
+
+  <main id="main">
+    <!-- ============================================================ HERO -->
+    <section class="hero" id="top" data-section="top" data-theme="night" data-hdg="360" data-label="GROUND · ILAN UZAN">
+      <canvas class="hero-gl" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <svg class="hero-hud" viewBox="-500 -300 1000 600" aria-hidden="true">
+        <g class="hh-bank">
+          <path d="M-230 -150 A 280 280 0 0 1 230 -150" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+          <g class="hh-bank-ticks"></g>
+          <path class="hh-bank-pointer" d="M0 -268 l-8 -14 h16z" fill="currentColor"/>
+        </g>
+        <g class="hh-ladder"></g>
+        <g class="hh-fpm">
+          <circle r="11" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M-11 0h-22M11 0h22M0 -11v-12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <path class="hh-boresight" d="M-18 0h12M6 0h12M0 -18v12M0 6v12" stroke="currentColor" stroke-width="1" opacity=".5"/>
+      </svg>
+
+      <div class="hero-inner">
+        <p class="hero-kicker mono"><span class="dot"></span><span><span class="nocaps">iOS</span> engineer · Swift · SwiftUI · App Store</span></p>
+        <h1 class="hero-name" aria-label="Ilan Uzan">
+          <span class="hero-name-line" data-split>ILAN</span>
+          <span class="hero-name-line" data-split>UZAN</span>
+        </h1>
+        <p class="hero-line">
+          I used to run safety checks on fighter jets before they flew.
+          <em>Now I ship iPhone apps,</em> and the checklist that clears them.
+        </p>
+        <ul class="hero-sorties" aria-label="Projects">
+          <li><a href="#kesef"><img src="/icons/kesef-icon.webp" alt="" width="28" height="28"><span>Kesef</span><em>live</em></a></li>
+          <li><a href="#doompush"><img src="/icons/doompush-icon.webp" alt="" width="28" height="28"><span>DoomPush</span><em>live</em></a></li>
+          <li><a href="#preflight"><span class="hero-sortie-glyph" aria-hidden="true">✓</span><span>Preflight</span><em>open source</em></a></li>
+        </ul>
+      </div>
+
+      <div class="hero-throttle mono" aria-hidden="true">
+        <span>Scroll to take off</span>
+        <i class="hero-throttle-bar"><b></b></i>
+      </div>
+    </section>
+
+    <!-- ============================================================ BRIEF -->
+    <section class="brief" id="brief" data-section="brief" data-theme="night" data-hdg="045" data-label="WPT 00 · BRIEFING">
+      <p class="sec-label mono"><span>00</span> Briefing</p>
+      <p class="brief-text" data-words>
+        I'm Ilan. I build iPhone apps on my own, from an empty Xcode project to the App Store: the Swift and SwiftUI, the backend when there is one, the screenshots, the review notes and the release. Three things I made are in production right now. Two apps people download, and the tool I wish I'd had for both of them.
+      </p>
+      <dl class="brief-stats">
+        <div class="stat">
+          <dt>Apps live on the App Store</dt>
+          <dd><span data-count="2" data-pad="2">00</span></dd>
+        </div>
+        <div class="stat">
+          <dt>Checks in App Store Preflight, each quoting Apple</dt>
+          <dd><span data-count="1774">0</span></dd>
+        </div>
+        <div class="stat">
+          <dt>Preflight stars on GitHub, live</dt>
+          <dd><span class="star" aria-hidden="true">★</span><span data-stars data-count="66">0</span></dd>
+        </div>
+        <div class="stat">
+          <dt>Languages I work in</dt>
+          <dd class="stat-langs"><span lang="en">EN</span><span lang="fr">FR</span><span lang="he">עב</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ============================================================ KESEF -->
+    <section class="kesef" id="kesef" data-section="kesef" data-theme="kesef" data-hdg="090" data-label="SORTIE 01 · KESEF">
+      <div class="kesef-pin">
+        <canvas class="kesef-gl" aria-hidden="true"></canvas>
+        <div class="letterbox lb-top" aria-hidden="true"></div>
+        <div class="letterbox lb-bottom" aria-hidden="true"></div>
+
+        <div class="kesef-copy">
+          <p class="sec-label mono"><span>01</span> Sortie · Kesef</p>
+          <div class="kesef-head">
+            <img class="kesef-icon" src="/icons/kesef-icon@2x.webp" alt="Kesef app icon" width="72" height="72">
+            <div>
+              <h2 class="kesef-title">Kesef</h2>
+              <p class="kesef-sub mono">Mockups &amp; Screenshots · iPhone &amp; iPad</p>
+            </div>
+          </div>
+          <div class="kesef-shots">
+            <article class="kshot is-on" data-shot="0">
+              <h3>Screenshot in. Real device out.</h3>
+              <p>Frame your app on iPhone, iPad, Mac, Apple Watch or Apple TV, over 46 built-in 4K backgrounds. Free, with no watermarks and no paywalls.</p>
+            </article>
+            <article class="kshot" data-shot="1">
+              <h3>A foldable in true 3D.</h3>
+              <p>Kesef renders iPhone Duo from any angle, hinge included. Open it, close it, turn it to the back.</p>
+            </article>
+            <article class="kshot" data-shot="2">
+              <h3>A film studio in your pocket.</h3>
+              <p>Kesef Cinema animates a 3D iPhone with camera moves, animated backgrounds and motion-designed text, then exports in 720p, 1080p or 4K. On the phone.</p>
+            </article>
+            <article class="kshot" data-shot="3">
+              <h3>Pick a template. Or let your AI direct.</h3>
+              <p>Connect Claude Code, Cursor, Windsurf, Antigravity or Gemini CLI. Your assistant designs the Cinema video, and you import it with one tap.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="kesef-controls" role="group" aria-label="Try Kesef's looks">
+          <p class="mono">Background</p>
+          <div class="seg" data-kbg>
+            <button type="button" class="is-on" data-bg="0">Aurora</button>
+            <button type="button" data-bg="1">Beam</button>
+            <button type="button" data-bg="2">Ripple</button>
+            <button type="button" data-bg="3">Halftone</button>
+          </div>
+          <p class="mono">Finish</p>
+          <div class="swatches" data-kfinish>
+            <button type="button" class="is-on" data-finish="0" style="--c:#c8673f" aria-label="Terracotta"></button>
+            <button type="button" data-finish="1" style="--c:#2a2a2e" aria-label="Graphite"></button>
+            <button type="button" data-finish="2" style="--c:#d9d9dc" aria-label="Silver"></button>
+            <button type="button" data-finish="3" style="--c:#2f3f63" aria-label="Deep blue"></button>
+          </div>
+        </div>
+
+        <div class="ktimeline">
+          <div class="ktl-shots">
+            <span class="is-on"><b>1</b>Shot 1</span>
+            <span><b>2</b>Shot 2</span>
+            <span><b>3</b>Shot 3</span>
+            <span><b>4</b>Shot 4</span>
+          </div>
+          <div class="ktl-bar" aria-hidden="true">
+            <span class="ktl-play">▶</span>
+            <span class="ktl-track"><i class="ktl-fill"></i><i class="ktl-thumb"></i></span>
+            <span class="ktl-time mono">0.0s</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filmstrip" aria-label="Kesef on the App Store">
+        <div class="filmstrip-track">
+          <img src="/kesef/poster-0.webp" alt="App Store screenshot: A foldable in true 3D. Every angle is yours." width="600" height="1305" loading="lazy">
+          <img src="/kesef/ipad-0.webp" alt="App Store screenshot on iPad: Device mockups in seconds." width="900" height="1201" loading="lazy">
+          <img src="/kesef/poster-1.webp" alt="App Store screenshot: Set the hinge to any angle." width="600" height="1305" loading="lazy">
+          <img src="/kesef/ipad-1.webp" alt="App Store screenshot on iPad: Pixel perfect padding." width="900" height="1201" loading="lazy">
+          <img src="/kesef/poster-2.webp" alt="App Store screenshot: A film studio in your pocket." width="600" height="1305" loading="lazy">
+          <img src="/kesef/ipad-2.webp" alt="App Store screenshot on iPad: Animation feature, zero editing skills." width="900" height="1201" loading="lazy">
+          <img src="/kesef/poster-3.webp" alt="App Store screenshot: Pick a template. Make it yours." width="600" height="1305" loading="lazy">
+          <img src="/kesef/ipad-3.webp" alt="App Store screenshot on iPad: Built for creators." width="900" height="1201" loading="lazy">
+        </div>
+      </div>
+
+      <div class="kesef-specs">
+        <dl class="spec">
+          <div><dt>Status</dt><dd>Live on the App Store since June 2026</dd></div>
+          <div><dt>Version</dt><dd>1.4.2</dd></div>
+          <div><dt>Price</dt><dd>Free. Unlimited exports, no watermark</dd></div>
+          <div><dt>Export</dt><dd>3× PNG, H.264 MP4, Cinema up to 4K</dd></div>
+          <div><dt>Built with</dt><dd>SwiftUI · SceneKit · Metal · AVFoundation · MCP</dd></div>
+        </dl>
+        <a class="store-btn" href="https://apps.apple.com/app/id6763616119" target="_blank" rel="noopener">
+          <span>View on the App Store</span><span class="store-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================ DOOMPUSH -->
+    <section class="doom" id="doompush" data-section="doompush" data-theme="doom" data-hdg="180" data-label="SORTIE 02 · DOOMPUSH">
+      <div class="doom-iris" data-theme="night">
+        <div class="doom-iris-sticky">
+          <div class="doom-iris-dark">
+            <p class="sec-label mono"><span>02</span> Sortie · DoomPush</p>
+          </div>
+          <div class="doom-iris-cream">
+            <div class="doom-hatch">
+              <img class="hatch-egg" src="/doom/egg.webp" alt="" width="360" height="360">
+              <img class="hatch-cracked" src="/doom/egg_cracked.webp" alt="" width="360" height="360">
+              <img class="hatch-baby" src="/doom/hatchling_thriving.webp" alt="" width="480" height="480">
+              <div class="hatch-flash"></div>
+            </div>
+            <div class="doom-intro">
+              <img class="doom-logo" src="/doom/logo_word.webp" alt="doompush" width="640" height="132">
+              <h2 class="doom-title">Push-ups unlock your apps.</h2>
+              <p class="doom-lede">DoomPush locks the apps you open without deciding to. To get back in, prop the phone up and do real push-ups or squats. The camera counts every rep, and a creature lives on the time you earn.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <figure class="doom-film">
+        <video class="doom-film-video" src="/doom/header-loop.mp4" poster="/doom/header-poster.webp" muted loop playsinline preload="none" width="1600" height="686"
+          aria-label="DoomPush's App Store header loop: the creature does a push-up beside a locked phone at sunset"></video>
+        <figcaption>The App Store header, version three. A 6.4-second loop.</figcaption>
+      </figure>
+
+      <div class="doom-play" id="doom-play">
+        <div class="doom-play-head">
+          <p class="doom-kicker">Try it. The rules are the app's.</p>
+          <h3>Earn your scroll.</h3>
+          <p>Hold the button for a push-up. Like the app, a rep has to last 0.6 seconds and you need 0.4 seconds between reps, so mashing earns nothing. Each push-up banks 30 seconds. Then spend them.</p>
+        </div>
+
+        <div class="doom-play-grid">
+          <div class="dp-stage" data-mood="critical">
+            <img class="dp-scene" src="/doom/scene_day.webp" alt="" width="1400" height="1400">
+            <div class="dp-top">
+              <span class="dp-pill dp-streak"><img src="/doom/flame.webp" alt="" width="20" height="20"><b data-dp="reps">0</b> reps</span>
+              <span class="dp-pill dp-window"><img src="/doom/ic_unlock.webp" alt="" width="20" height="20">Unlocked · <b data-dp="window">0:00</b></span>
+              <span class="dp-pill dp-bank"><img src="/doom/ic_hourglass.webp" alt="" width="20" height="20"><b data-dp="bank">0m 00s</b> banked</span>
+            </div>
+            <div class="dp-creature-wrap">
+              <img class="dp-creature" src="/doom/hatchling_critical.webp" alt="Your creature, a purple hatchling, looking worried" width="480" height="480">
+              <img class="dp-flash" src="/doom/hatchling_flash.webp" alt="" width="480" height="480">
+            </div>
+            <div class="dp-health">
+              <p data-dp="mood">Barely hanging on. Move!</p>
+              <div class="dp-bar"><i data-dp="bar"></i></div>
+            </div>
+            <div class="dp-evolve" role="status" aria-live="polite">
+              <h4 data-dp="evo-title">Evolved to Sprout!</h4>
+              <p data-dp="evo-sub">Wings are budding. Keep showing up.</p>
+            </div>
+            <div class="dp-shield" aria-hidden="true">
+              <img src="/doom/ic_shield.webp" alt="" width="64" height="64">
+              <p class="dp-shield-title">Earn your scroll</p>
+              <p class="dp-shield-sub">Open Doompush and do a few reps to unlock your time.</p>
+            </div>
+          </div>
+
+          <div class="dp-controls">
+            <button class="chunky chunky-coral dp-rep" type="button" aria-describedby="dp-feedback">
+              <svg class="dp-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="dp-ring-fill" cx="22" cy="22" r="19"/></svg>
+              <span>Hold for a push-up</span>
+              <small>or hold Space</small>
+            </button>
+            <p class="dp-feedback" id="dp-feedback" role="status" aria-live="polite">Your creature is starving. One rep will help.</p>
+
+            <div class="dp-spend">
+              <button class="chunky chunky-violet" type="button" data-spend="60" disabled>Unlock 1 min</button>
+              <button class="chunky chunky-violet" type="button" data-spend="all" disabled>Spend it all</button>
+            </div>
+            <p class="dp-note">In the demo a minute of unlock lasts a second, so you can watch the shield come back.</p>
+
+            <ol class="dp-ladder" aria-label="Evolution stages">
+              <li data-stage="0" class="is-reached"><img src="/doom/hatchling_thriving.webp" alt="" width="48" height="48"><span>Hatchling</span><em>0</em></li>
+              <li data-stage="1"><img src="/doom/sprout_thriving.webp" alt="" width="48" height="48"><span>Sprout</span><em>20</em></li>
+              <li data-stage="2"><img src="/doom/adept_thriving.webp" alt="" width="48" height="48"><span>Adept</span><em>100</em></li>
+              <li data-stage="3"><img src="/doom/ascended_thriving.webp" alt="" width="48" height="48"><span>Ascended</span><em>300</em></li>
+              <li data-stage="4"><img src="/doom/legendary_thriving.webp" alt="" width="48" height="48"><span>Legendary</span><em>800</em></li>
+              <li data-stage="5" class="is-locked"><img src="/doom/titan_flash.webp" alt="" width="48" height="48"><span>Titan</span><em>2,000 + 30-day streak</em></li>
+              <li data-stage="6" class="is-locked"><img src="/doom/mythic_flash.webp" alt="" width="48" height="48"><span>Mythic</span><em>5,000 + 100-day streak</em></li>
+            </ol>
+            <p class="dp-note">Thresholds are the app's lifetime reps. Here each rep counts 40 toward evolution so you can see it grow. Titan and Mythic need streaks a browser tab can't give you.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="doom-pano">
+        <div class="doom-pano-head">
+          <p class="doom-kicker">The newest artwork</p>
+          <h3>Eight screenshots, one sky.</h3>
+          <p>The new App Store set joins edge to edge: morning on the first frame, night on the last, and a stage of the creature standing on every seam. Scroll to pan across it.</p>
+        </div>
+        <div class="pano-pin">
+          <div class="pano-viewport">
+            <div class="pano-track">
+              <img src="/doom/pano.webp" srcset="/doom/pano-sm.webp 2798w, /doom/pano.webp 4566w" sizes="(max-width: 900px) 250vh, 280vh" width="4566" height="1240" loading="lazy" decoding="async"
+                alt="DoomPush's eight App Store screenshots joined into one panorama from morning to night. Push-ups unlock your apps. Your feed is locked. Reps feed it. Scrolling drains it. Spend what you earned. Seven stages. Earn each one. Keep the flame lit. Apps unlocked. Earn your scroll.">
+            </div>
+          </div>
+          <div class="pano-progress" aria-hidden="true"><span class="pano-sun">☀︎</span><i><b></b></i><span class="pano-moon">☾</span></div>
+        </div>
+      </div>
+
+      <div class="doom-facts">
+        <article><img src="/doom/ic_camera.webp" alt="" width="56" height="56"><h4>The camera counts, not the honour system.</h4><p>Vision tracks your pose on the phone. A rep has to take 0.6 seconds, and the released app has no manual counter to fake.</p></article>
+        <article><img src="/doom/ic_lock.webp" alt="" width="56" height="56"><h4>Real blocking.</h4><p>Apps are shielded with Apple's Screen Time framework. There is no "ignore for 15 minutes" button.</p></article>
+        <article><img src="/doom/ic_heart.webp" alt="" width="56" height="56"><h4>A creature that notices.</h4><p>Reps feed it and spending drains it. Seven stages, from Hatchling to Mythic.</p></article>
+        <article><img src="/doom/ic_hourglass.webp" alt="" width="56" height="56"><h4>On the Lock Screen.</h4><p>Widgets, plus a Live Activity that counts down your unlocked time in the Dynamic Island.</p></article>
+        <article><img src="/doom/ic_crown.webp" alt="" width="56" height="56"><h4>Siri and Shortcuts.</h4><p>"Earn screen time in Doompush." App Intents, and Control Center buttons to earn or spend.</p></article>
+        <article><img src="/doom/ic_shield.webp" alt="" width="56" height="56"><h4>Private by design.</h4><p>No account, no sign-in. The camera feed is never recorded or uploaded, and blocked app names never leave the phone.</p></article>
+      </div>
+
+      <div class="doom-foot">
+        <dl class="spec spec-doom">
+          <div><dt>Status</dt><dd>Live on the App Store since November 2026</dd></div>
+          <div><dt>Version</dt><dd>2.0.2</dd></div>
+          <div><dt>Languages</dt><dd>English, French, German, Hebrew, Italian, Japanese, Korean, Portuguese, Spanish</dd></div>
+          <div><dt>Built with</dt><dd>SwiftUI · Vision · Screen Time API · WidgetKit · ActivityKit · App Intents · StoreKit 2 · HealthKit</dd></div>
+        </dl>
+        <a class="store-btn store-btn-doom" href="https://apps.apple.com/app/id6809687436" target="_blank" rel="noopener">
+          <span>View on the App Store</span><span class="store-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================ PREFLIGHT -->
+    <section class="pf" id="preflight" data-section="preflight" data-theme="term" data-hdg="270" data-label="SORTIE 03 · PREFLIGHT">
+      <div class="pf-crt" aria-hidden="true"><i></i></div>
+      <div class="pf-inner">
+        <p class="sec-label mono"><span>03</span> Sortie · App Store Preflight</p>
+        <h2 class="pf-title">Catch App Store rejections <em>before Apple does.</em></h2>
+        <p class="pf-lede">A Claude Code plugin that checks an app against every App Review Guideline and every App Store Connect requirement. It reads the code, compares the listing in the browser, cross-examines every failure with a skeptic agent, then fixes what it can on a new branch.</p>
+
+        <div class="pf-grid">
+          <div class="term" data-term>
+            <div class="term-bar">
+              <span class="term-dots"><i></i><i></i><i></i></span>
+              <span class="term-title">~/my-app · claude · sample run</span>
+              <button class="term-replay" type="button" data-term-replay>Replay</button>
+            </div>
+            <div class="term-body" data-term-body aria-live="off"></div>
+            <div class="term-stats">
+              <span class="ok">✓ <b data-pf="pass">0</b> pass</span>
+              <span class="bad">✗ <b data-pf="fail">0</b> fail</span>
+              <span class="na">– <b data-pf="na">0</b> n/a</span>
+              <span class="tot"><b data-pf="done">0</b> / <b data-pf="total">1774</b></span>
+            </div>
+          </div>
+
+          <ol class="pipeline" data-pipeline aria-label="How Preflight works">
+            <li data-node="scan"><b>Scanner</b><span>Info.plist, purpose strings, entitlements, privacy manifests, required-reason APIs, SDKs, StoreKit</span></li>
+            <li data-node="profile"><b>Profiler</b><span>What the app really does, so guidelines that don't apply are marked N/A with a reason</span></li>
+            <li data-node="audit" class="pipe-split">
+              <div><b>Auditors ×N</b><span>A batch of checks each</span></div>
+              <div><b>App Store Connect</b><span>Read-only, in the browser</span></div>
+              <div><b>Simulator</b><span>Build, launch, walk the flows</span></div>
+            </li>
+            <li data-node="skeptic"><b>Skeptic</b><span>Tries to prove every failure wrong. Only the ones that survive are reported</span></li>
+            <li data-node="fix"><b>Fixers → build → re-verify</b><span>One at a time, on a new git branch. It never submits for you</span></li>
+            <li data-node="report"><b>PREFLIGHT_REPORT.md</b><span>Not ready, ready after you confirm, or ready to submit</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="quotes" aria-label="A sample of the Apple text Preflight quotes">
+        <div class="quotes-head">
+          <h3>The one rule: nothing is invented.</h3>
+          <p>Every check quotes Apple word for word, from the App Review Guidelines, App Store Connect Help and the developer documentation. CI fails if any of the 10,916 quoted passages doesn't appear verbatim in Apple's own text.</p>
+        </div>
+        <div class="quotes-rows" data-quotes></div>
+      </div>
+
+      <div class="pf-foot">
+        <div class="pf-install">
+          <p class="mono">Install in Claude Code</p>
+          <div class="cmd"><code>/plugin marketplace add ilan-uzan/app-store-preflight</code><button type="button" data-copy="/plugin marketplace add ilan-uzan/app-store-preflight">Copy</button></div>
+          <div class="cmd"><code>/plugin install app-store-preflight@app-store-preflight</code><button type="button" data-copy="/plugin install app-store-preflight@app-store-preflight">Copy</button></div>
+          <p class="pf-small">Then, from your app's folder: <code>/app-store-preflight</code>, or just ask “Will my app get rejected?”</p>
+        </div>
+        <div class="pf-cards">
+          <a class="gh-card" href="https://github.com/ilan-uzan/app-store-preflight" target="_blank" rel="noopener">
+            <span class="gh-name mono">ilan-uzan / app-store-preflight</span>
+            <span class="gh-row"><span>★ <b data-stars>66</b> stars</span><span>⑂ <b data-forks>8</b> forks</span><span>MIT</span></span>
+            <span class="gh-go">View on GitHub ↗</span>
+          </a>
+          <div class="pf-backtest">
+            <p class="mono">Backtested</p>
+            <p>Run against a build App Review rejected under guideline 5.6, Preflight fails it with file and line evidence, and passes the fixed resubmission.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ LOG -->
+    <section class="log" id="log" data-section="log" data-theme="night" data-hdg="315" data-label="WPT 04 · FLIGHT LOG">
+      <p class="sec-label mono"><span>04</span> Flight log</p>
+      <h2 class="log-title">Where the hours went.</h2>
+      <div class="logbook" role="table" aria-label="Flight log">
+        <div class="lb-row lb-head" role="row">
+          <span role="columnheader">Date</span><span role="columnheader">Aircraft</span><span role="columnheader">Where</span><span role="columnheader">Remarks</span>
+        </div>
+        <div class="lb-row" role="row"><span role="cell">2026.11</span><span role="cell">DoomPush</span><span role="cell">App Store</span><span role="cell">Released. A push-up app blocker with a creature that lives on the time you earn.</span></div>
+        <div class="lb-row" role="row"><span role="cell">2026.10</span><span role="cell">Preflight</span><span role="cell">GitHub</span><span role="cell">Open-sourced under MIT. 1,774 checks, each quoting Apple.</span></div>
+        <div class="lb-row" role="row"><span role="cell">2026.06</span><span role="cell">Kesef</span><span role="cell">App Store</span><span role="cell">Released. Free mockup and video studio for iPhone, then Cinema and Connect your AI.</span></div>
+        <div class="lb-row" role="row"><span role="cell">→ 2026</span><span role="cell">F-16i</span><span role="cell">Israeli Air Force</span><span role="cell">Ordnance technician, Level A. Maintenance, diagnostics and safety checks on fighter-jet weapon systems.</span></div>
+        <div class="lb-row" role="row"><span role="cell">2025</span><span role="cell">Full stack</span><span role="cell">Developers Institute, Tel Aviv</span><span role="cell">Full-stack bootcamp, February to October. JavaScript, React, Node.js and MongoDB.</span></div>
+        <div class="lb-row" role="row"><span role="cell">Earlier</span><span role="cell">DCS</span><span role="cell">Vanier College, Montréal</span><span role="cell">Social Science with Mathematics. Originally from Canada; I work in English, French and Hebrew.</span></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ CONTACT -->
+    <section class="land" id="contact" data-section="contact" data-theme="night" data-hdg="360" data-label="FINAL · CLEARED TO LAND">
+      <canvas class="land-gl" aria-hidden="true"></canvas>
+      <div class="land-inner">
+        <p class="sec-label mono"><span>05</span> Cleared to land</p>
+        <h2 class="land-title">Have an app that needs to <em>ship?</em></h2>
+        <p class="land-lede">I'm open to iOS work, remote. Send the TestFlight link, the rejection email or the idea.</p>
+        <div class="land-mail">
+          <a class="land-mail-link" href="mailto:ilan@kesefplus.app">ilan@kesefplus.app</a>
+          <button type="button" class="land-copy" data-copy="contact">Copy</button>
+        </div>
+        <ul class="land-links">
+          <li><a href="https://github.com/ilan-uzan" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/ilan-uzan-646825204" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://medium.com/@ilanxuzan" target="_blank" rel="noopener">Medium ↗</a></li>
+        </ul>
+      </div>
+      <div class="papi" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="mono">PAPI</span></div>
+      <footer class="foot mono">
+        <span>© 2026 Ilan Uzan</span>
+        <span class="foot-touch" data-touchdown>Touchdown</span>
+        <span>Three.js · GSAP · no template</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ============================================================ PALETTE -->
+  <div class="palette" id="palette" hidden>
+    <div class="palette-backdrop" data-close-palette></div>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command menu">
+      <input class="palette-input" type="text" placeholder="Where to?" aria-label="Search commands" autocomplete="off" spellcheck="false">
+      <ul class="palette-list" role="listbox"></ul>
+      <p class="palette-hint mono"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>↵</kbd> go · <kbd>esc</kbd> close</p>
+    </div>
+  </div>
+
+  <div class="toast mono" role="status" aria-live="polite"></div>
+  <div class="cursor" aria-hidden="true"><i></i></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

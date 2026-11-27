@@ -1,179 +1,55 @@
-# 🎨 Ilan Uzan - Portfolio Website
+# ilanuzan.dev
 
-A stunning, modern portfolio website built with React and Tailwind CSS, showcasing full-stack engineering projects with a focus on mobile-first responsive design and smooth user experience.
+Ilan Uzan's portfolio. The page is one flight: you take off in the hero, cruise
+through three sorties (Kesef, DoomPush, App Store Preflight) and land on the
+contact section. The HUD reads it out the whole way: altitude follows the
+flight profile, airspeed follows scroll speed, and the heading turns toward
+each section.
 
-## ✨ Features
+Vite + TypeScript, Three.js, GSAP (ScrollTrigger) and Lenis. No framework,
+no template.
 
-### 🎯 Design System
-- **Modern Glassmorphism**: Frosted glass effects with backdrop blur
-- **Responsive Design**: Mobile-first approach optimized for all devices
-- **Smooth Animations**: Lightweight CSS animations for optimal performance
-- **Custom Cursor**: Interactive cursor (hidden on mobile for touch devices)
-- **Gradient Backgrounds**: Subtle animated gradient backgrounds
-- **Professional Typography**: Clean, readable text with proper hierarchy
-
-### 🏗️ Technical Stack
-- **React 18**: Modern React with hooks and functional components
-- **Tailwind CSS**: Utility-first CSS framework for rapid development
-- **Framer Motion**: Lightweight animations for smooth interactions
-- **React Router**: Client-side routing with Netlify optimization
-- **Custom Components**: Reusable UI components with glass effects
-- **Mobile-First**: Optimized for touch devices and mobile performance
-
-### 📱 Pages & Components
-- **Home**: Hero section with GitHub contribution graph and call-to-action buttons
-- **Projects**: Interactive project showcase with real project details and modal previews
-- **About**: Skills & expertise section with full-stack engineering focus
-- **Contact**: Contact form with social media integration
-- **Navigation**: Responsive navbar with mobile dropdown and social links
-
-### 🚀 Real Projects Showcased
-- **🛡️ Sentinel**: Advanced cybersecurity monitoring tool with Python, FastAPI, PostgreSQL
-- **🚀 Kesef Plus**: Next-generation fintech platform with React Native, Node.js, Supabase
-- **🤖 CeeVee AI**: AI-powered CV generator with Next.js, TypeScript, Google Gemini
-- **🎮 Galactic Defenders**: Retro arcade game with Python, Tkinter, SQLite
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js (v16 or higher)
-- npm or yarn
-
-### Installation
-```bash
-# Clone the repository
-git clone https://github.com/ilan-uzan/graphicdesign.git
-cd graphicdesignportfoliowebsite
-
-# Install dependencies
+```
 npm install
-
-# Start development server
-npm start
+npm run dev        # http://localhost:5199
+npm run build      # type-checks, then builds to dist/
+npm run preview    # serves dist/ on http://localhost:4173
 ```
 
-The application will open at `http://localhost:3000`
+## Deploy
 
-### Build for Production
-```bash
-npm run build
-```
+`netlify.toml` holds the build settings and security headers (CSP allows
+`api.github.com` for the live star count). Either connect this folder's repo to
+the existing ilanuzan.dev site in Netlify, or run `npm run build` and drop
+`dist/` on the site's Deploys page.
 
-## 🎨 Design Features
+## Where things are
 
-### Glassmorphism Components
-- **Glass Cards**: Reusable components with backdrop blur effects
-- **Responsive Navigation**: Desktop-centered navbar with mobile dropdown
-- **Project Modals**: Interactive project previews with smooth animations
-- **Form Elements**: Glass-styled inputs and buttons
+| | |
+|---|---|
+| `index.html` | All copy and markup. The contact address lives once, in `.land-mail-link`; scripts read it from there |
+| `src/core.ts` | Lenis + ScrollTrigger, shared state, and the zones that pick the theme, HUD label and heading per section |
+| `src/hud.ts` | Heading, airspeed and altitude tapes, sortie label, UTC clock |
+| `src/hero.ts` | Contour-line terrain, runway and starfield shader; the attitude HUD that banks with the pointer |
+| `src/kesef.ts`, `src/kesef-scene.ts` | Procedural 3D iPhone with real Kesef screens, the four background looks, the scroll "Cinema timeline" |
+| `src/doom.ts` | Hatching iris, the playable rep demo, the screens fan |
+| `src/preflight.ts` | CRT power-on, the sample terminal run, the verbatim-quote wall |
+| `src/land.ts` | Night approach on canvas with a PAPI that reads scroll speed as glide slope |
+| `src/ui.ts` | Briefing word reveal, counters, ⌘K palette, cursor, copy buttons, easter egg |
+| `tools/build_assets.py` | Rebuilds everything in `public/` from the real sources |
 
-### Animations & Interactions
-- **Page Transitions**: Smooth fade animations for better UX
-- **Project Cards**: Staggered animations with CSS keyframes
-- **Modal Interactions**: Smooth open/close transitions
-- **Mobile Optimized**: Touch-friendly interactions without performance issues
+## Facts policy
 
-### Mobile-First Optimization
-- **Responsive Grid**: Adaptive layouts for all screen sizes
-- **Touch Interactions**: Optimized for mobile gestures and touch events
-- **Mobile Navigation**: Top-left dropdown menu with social links
-- **Performance**: Lightweight animations and CSS for mobile devices
-- **Touch Event Handling**: Proper event handling to prevent double-click issues
+Every number and claim on the page comes from a real source: the App Store
+lookup API for versions and dates, the DoomPush source for its rules
+(0.6 s rep, 0.4 s gap, 30 s per push-up, stage thresholds, mood and evolution
+copy), and the Preflight repo for its checks (parsed by `build_assets.py`,
+1,774 of them). The Preflight terminal is labelled a sample run; its check IDs
+and questions are real. When an app ships a new version, update `index.html`
+(and `boot` list in it) to match.
 
-## 🔧 Customization
+`python3 tools/build_assets.py <raw-dir>` expects the Kesef App Store images in
+`<raw-dir>/kesef/` and reads DoomPush art from `~/Apple Developer/doompush-204`
+and Preflight checks from `~/Apple Developer/app-store-preflight`.
 
-### Colors & Theme
-Edit the color scheme in `tailwind.config.js`:
-```javascript
-colors: {
-  accent: {
-    primary: '#2A9D8F',
-    secondary: '#E9C46A',
-    tertiary: '#F4A261',
-  }
-}
-```
-
-### Content Management
-- **Projects**: Edit `src/data/projects.js` to add/modify projects
-- **Personal Info**: Update content in `src/pages/About.js`
-- **Contact Details**: Modify contact information in `src/pages/Contact.js`
-- **Skills**: Update skills and expertise in the About page
-
-### Styling & Components
-- **Glass Effects**: Customize in `src/index.css`
-- **Animations**: Adjust timing and effects in component files
-- **Responsive Breakpoints**: Modify in `tailwind.config.js`
-
-## 📂 Project Structure
-```
-src/
-├── components/
-│   ├── CustomCursor.js      # Interactive cursor (hidden on mobile)
-│   ├── GlassCard.js         # Reusable glass card component
-│   ├── Navbar.js            # Responsive navigation component
-│   └── ProjectModal.js      # Project detail modal with mobile optimization
-├── data/
-│   └── projects.js          # Real project data and details
-├── pages/
-│   ├── Home.js              # Landing page with GitHub graph
-│   ├── Projects.js          # Portfolio showcase with mobile touch handling
-│   ├── About.js             # Skills and expertise section
-│   └── Contact.js           # Contact form and social links
-├── assets/
-│   └── images/              # Project logos and images
-├── App.js                   # Main app component with routing
-├── index.css                # Global styles & mobile optimizations
-└── index.js                 # App entry point
-```
-
-## 🎯 Performance Features
-- **Mobile Optimization**: Touch event handling and performance improvements
-- **Lightweight Animations**: CSS-based animations instead of heavy JS
-- **Image Optimization**: Lazy loading and proper sizing for mobile
-- **Responsive Design**: Optimized for all screen sizes and devices
-- **Touch-Friendly**: Proper touch event handling for mobile devices
-
-## 🌐 Deployment
-
-### Netlify Deployment
-- **Automatic Deployment**: Connected to GitHub for continuous deployment
-- **Custom Domain**: Configured for `ilanuzan.dev`
-- **SPA Routing**: Proper handling of client-side routes
-- **Performance**: Optimized for production with compression
-
-### Build Configuration
-- **Homepage Field**: Configured for custom domain deployment
-- **Redirects**: Netlify-specific routing configuration
-- **Headers**: Security and performance headers
-- **404 Page**: Custom error page with auto-redirect
-
-## 🌟 Browser Support
-- **Desktop**: Chrome, Firefox, Safari, Edge
-- **Mobile**: iOS Safari, Chrome Mobile, Samsung Internet
-- **Touch Devices**: Optimized for all touch interactions
-- **Performance**: Smooth experience across all devices
-
-## 📱 Mobile Experience
-- **Touch Optimization**: Single-tap project opening (no double-click needed)
-- **Responsive Navigation**: Mobile-friendly dropdown menu
-- **Performance**: Lightweight animations for smooth mobile experience
-- **Touch Events**: Proper handling of mobile touch interactions
-- **Responsive Images**: Optimized image display for all screen sizes
-
-## 📝 License
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🤝 Contributing
-Contributions, issues, and feature requests are welcome!
-
-## 📧 Contact & Social
-- **Website**: [ilanuzan.dev](https://ilanuzan.dev)
-- **LinkedIn**: [linkedin.com/in/ilanuzan](https://linkedin.com/in/ilanuzan)
-- **GitHub**: [github.com/ilan-uzan](https://github.com/ilan-uzan)
-
----
-
-**Built with modern web technologies and optimized for the best user experience across all devices.** 🚀✨
-
-Made with ❤️ by Ilan Uzan 
+Easter eggs: type `doom` anywhere; open the console; ⌘K or `/` for the palette.
