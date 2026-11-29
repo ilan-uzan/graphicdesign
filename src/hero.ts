@@ -149,9 +149,17 @@ export function initHero(onReady: () => void) {
   const sky = new THREE.Mesh(new THREE.SphereGeometry(100, 48, 24), skyMat);
   scene.add(sky);
 
+  // Phones fire resize whenever the toolbar slides; the hero is sized in svh, so
+  // most of those change nothing, and setSize() would still reallocate the canvas.
+  let heroH = 1;
+  let sizeKey = "";
   const resize = () => {
     const w = hero.clientWidth;
     const h = hero.clientHeight;
+    heroH = Math.max(h, 1);
+    const key = `${w}x${h}`;
+    if (key === sizeKey) return;
+    sizeKey = key;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -174,7 +182,8 @@ export function initHero(onReady: () => void) {
 
   const frame = (_t: number, dtMs: number) => {
     const dt = Math.min(dtMs / 1000, 0.05);
-    const heroP = clamp(-hero.getBoundingClientRect().top / hero.clientHeight);
+    // the hero is the first thing on the page, so its progress is just scrollY
+    const heroP = clamp(state.y / heroH);
     climb = damp(climb, heroP, 6, dt);
 
     const live = !reduced;

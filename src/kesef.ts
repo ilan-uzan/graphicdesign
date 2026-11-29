@@ -24,6 +24,8 @@ const KEYS_WIDE: Key[] = [
 ];
 
 const SHOT_AT = [0, 0.27, 0.54, 0.77];
+/** World height seen per unit of camera distance: 2·tan(fov/2), fov 30°. */
+const VIEW_PER_UNIT = 2 * Math.tan(Math.PI / 12);
 const SCREEN_FOR_SHOT = [0, 0, 1, 2];
 const FILM_SECONDS = 19;
 
@@ -146,6 +148,22 @@ export function initKesef() {
     }),
   );
 
+  // On phones the copy sits under the looks panel and over the timeline, so the
+  // phone gets the gap between them. Measured when the layout changes.
+  const controls = $(".kesef-controls", section);
+  const copyBox = $(".kesef-copy", section);
+  const gap = { top: 0, bottom: 1, h: 1 };
+  const measureGap = () => {
+    const pr = pin.getBoundingClientRect();
+    gap.top = controls.getBoundingClientRect().bottom - pr.top;
+    gap.bottom = copyBox.getBoundingClientRect().top - pr.top;
+    gap.h = Math.max(pr.height, 1);
+  };
+  ScrollTrigger.addEventListener("refresh", measureGap);
+  new ResizeObserver(measureGap).observe(pin);
+  document.fonts?.ready.then(measureGap);
+  measureGap();
+
   // the 3D scene loads only when you get close
   let scene: import("./kesef-scene").KesefScene | null = null;
   whenNear(section, "120% 0px").then(async () => {
@@ -164,15 +182,21 @@ export function initKesef() {
       const dt = Math.min(dtMs / 1000, 0.05);
       smoothP = damp(smoothP, progress, 7, dt);
       const target = poseAt(KEYS_WIDE, smoothP);
-      // keep the phone clear of the timeline bar on short, wide screens
-      const vh = window.innerHeight;
-      const fit = Math.max(1, 860 / Math.max(vh, 1)) ** 0.8;
-      target.camZ *= fit;
-      target.y += 0.12;
       if (isNarrow()) {
+        // fit the 3-unit phone (plus room to tilt) into the gap, centred on it;
+        // the shot's own push-in and drift survive at a reduced strength
+        const room = Math.max(170, gap.bottom - gap.top - 12);
+        const visible = ((3 * gap.h) / room) * 1.12; // world height in view at the phone
+        const centre = (gap.top + gap.bottom) / 2;
         target.x = 0;
-        target.y += 0.28;
-        target.camZ += 3.4;
+        target.y = ((gap.h / 2 - centre) / gap.h) * visible + target.y * 0.35;
+        target.camZ = (visible / VIEW_PER_UNIT) * (1 + (target.camZ / 7.2 - 1) * 0.6);
+      } else {
+        // keep the phone clear of the timeline bar on short, wide screens
+        const vh = window.innerHeight;
+        const fit = Math.max(1, 860 / Math.max(vh, 1)) ** 0.8;
+        target.camZ *= fit;
+        target.y += 0.12;
       }
       mx = damp(mx, reduced ? 0 : state.mx, 3, dt);
       my = damp(my, reduced ? 0 : state.my, 3, dt);

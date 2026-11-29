@@ -317,9 +317,14 @@ export function createKesefScene(canvas: HTMLCanvasElement, screens: string[]) {
   let bgB = 0;
   let bgMix = 0;
 
+  let sizeKey = "";
   const resize = () => {
     const w = canvas.clientWidth || canvas.parentElement!.clientWidth;
     const h = canvas.clientHeight || canvas.parentElement!.clientHeight;
+    // mobile toolbars fire resize without changing this svh-sized canvas
+    const key = `${w}x${h}`;
+    if (key === sizeKey) return;
+    sizeKey = key;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();

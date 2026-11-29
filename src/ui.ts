@@ -17,6 +17,7 @@ export function initBrief() {
     return s;
   });
   if (reduced) return;
+  const shown = spans.map(() => "");
   ScrollTrigger.create({
     trigger: p,
     start: "top 82%",
@@ -26,8 +27,9 @@ export function initBrief() {
       const n = spans.length;
       const head = self.progress * (n + 6);
       for (let i = 0; i < n; i++) {
-        const o = Math.min(1, Math.max(0.13, (head - i) / 6));
-        spans[i].style.opacity = o.toFixed(3);
+        // most words sit at 0.13 or 1 at any moment: only touch the ones changing
+        const o = Math.min(1, Math.max(0.13, (head - i) / 6)).toFixed(2);
+        if (o !== shown[i]) spans[i].style.opacity = shown[i] = o;
       }
     },
   });
@@ -37,18 +39,19 @@ export function initBrief() {
 export function initCounters() {
   $$("[data-count]").forEach((el) => {
     const run = () => {
-      const to = Number(el.dataset.count);
       const pad = Number(el.dataset.pad ?? 0);
       const fmt = (v: number) => {
         const s = Math.round(v).toLocaleString("en-US");
         return pad ? s.padStart(pad, "0") : s;
       };
+      // the target is read on every frame: the live star count can land mid-count
+      const to = () => Number(el.dataset.count);
       if (reduced) {
-        el.textContent = fmt(to);
+        el.textContent = fmt(to());
         return;
       }
-      const o = { v: 0 };
-      gsap.to(o, { v: to, duration: 1.8, ease: "expo.out", onUpdate: () => (el.textContent = fmt(o.v)) });
+      const o = { t: 0 };
+      gsap.to(o, { t: 1, duration: 1.8, ease: "expo.out", onUpdate: () => (el.textContent = fmt(o.t * to())) });
     };
     ScrollTrigger.create({ trigger: el, start: "top 88%", once: true, onEnter: run });
   });
@@ -105,15 +108,19 @@ export async function initRepoStats() {
 }
 
 /* ------------------------------------------------------------------ copy buttons */
+const copyTimers = new WeakMap<HTMLElement, number>();
 export function initCopy() {
   document.addEventListener("click", (e) => {
     const b = (e.target as Element).closest("[data-copy]") as HTMLElement | null;
     if (!b) return;
     const text = b.dataset.copy === "contact" ? contactAddress() : b.dataset.copy!;
     copy(text, b.dataset.copy === "contact" ? "Email copied" : "Copied");
-    const prev = b.textContent;
+    // remember the real label once: a second tap inside 1.4 s used to save
+    // "Copied" as the label and leave the button stuck on it
+    const label = (b.dataset.label ??= b.textContent ?? "");
     b.textContent = "Copied";
-    setTimeout(() => (b.textContent = prev), 1400);
+    clearTimeout(copyTimers.get(b));
+    copyTimers.set(b, window.setTimeout(() => (b.textContent = label), 1400));
   });
 }
 
@@ -159,6 +166,8 @@ type Cmd = { icon: string; label: string; hint: string; run: () => void };
 
 export function initPalette() {
   const root = $("#palette");
+  const box = $(".palette-box", root);
+  box.tabIndex = -1;
   const input = $<HTMLInputElement>(".palette-input", root);
   const list = $(".palette-list", root);
   const go = (sel: string) => () => {
@@ -212,7 +221,9 @@ export function initPalette() {
     shown = cmds;
     sel = 0;
     render();
-    input.focus();
+    // on a phone, focusing the field would throw the keyboard over the list
+    if (finePointer) input.focus();
+    else box.focus({ preventScroll: true });
   };
   const hide = () => {
     root.hidden = true;
@@ -255,6 +266,8 @@ export function initPalette() {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       root.hidden ? show() : hide();
+    } else if (e.key === "Escape" && !root.hidden) {
+      hide();
     } else if (e.key === "/" && root.hidden && !(e.target as Element).closest("input, textarea")) {
       e.preventDefault();
       show();

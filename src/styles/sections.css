@@ -63,6 +63,11 @@ html.has-cursor input, html.has-cursor textarea { cursor: text !important; }
 .hero-throttle-bar b { position: absolute; left: 0; right: 0; top: 0; height: 40%; background: var(--hud); animation: throttle 2.2s var(--ease-in-out) infinite; }
 @keyframes throttle { 0% { transform: translateY(-100%); } 100% { transform: translateY(260%); } }
 
+/* blurring what's behind them means re-blurring the WebGL frame every frame;
+   phones get a solid tint instead */
+@media (max-width: 900px), (hover: none) {
+  .hero-sorties a { backdrop-filter: none; background: rgba(10, 14, 18, 0.78); }
+}
 @media (max-width: 760px) {
   .hero-name { font-size: clamp(84px, min(37vw, 21vh), 300px); }
   .hero-name-line:nth-child(2) { padding-left: 0.3em; }

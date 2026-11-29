@@ -47,9 +47,16 @@ export function initLand() {
   let h = 0;
   let dpr = 1;
   const resize = () => {
-    dpr = Math.min(window.devicePixelRatio, 2);
-    w = section.clientWidth;
-    h = section.clientHeight;
+    // soft points of light on a phone don't need 3× pixels; 1.5 keeps them crisp
+    const nextDpr = Math.min(window.devicePixelRatio, isNarrow() ? 1.5 : 2);
+    const nw = section.clientWidth;
+    const nh = section.clientHeight;
+    // mobile toolbars fire resize without changing this svh-sized section, and
+    // assigning canvas.width (even the same value) clears and reallocates it
+    if (nw === w && nh === h && nextDpr === dpr) return;
+    dpr = nextDpr;
+    w = nw;
+    h = nh;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
   };
@@ -198,19 +205,17 @@ export function initLand() {
     }
 
     ctx.globalCompositeOperation = "lighter";
-    const draw1 = (l: Light, twinkle = 1) => {
-      if (l.z <= near) return;
-      const [sx, sy] = project(l.x, l.z);
+    const draw1 = (x: number, z: number, c: string, s: number, twinkle = 1) => {
+      if (z <= near) return;
+      const sx = cx + (x / z) * f;
+      const sy = hy + (hc / z) * f;
       if (sx < -50 || sx > W + 50 || sy > H + 50) return;
-      const size = clamp((l.s * 95 * dpr) / Math.sqrt(l.z), 1.8 * dpr, 54 * dpr) * twinkle;
-      ctx.drawImage(sprite(l.c), sx - size / 2, sy - size / 2, size, size);
+      const size = clamp((s * 95 * dpr) / Math.sqrt(z), 1.8 * dpr, 54 * dpr) * twinkle;
+      ctx.drawImage(sprite(c), sx - size / 2, sy - size / 2, size, size);
     };
-    for (const l of town) {
-      const tw = 0.85 + 0.15 * Math.sin(t * 2 + l.x);
-      const z = l.z + Math.max(0, dT);
-      draw1({ ...l, z }, tw);
-    }
-    for (const l of lights) draw1(l);
+    const townShift = Math.max(0, dT);
+    for (const l of town) draw1(l.x, l.z + townShift, l.c, l.s, 0.85 + 0.15 * Math.sin(t * 2 + l.x));
+    for (const l of lights) draw1(l.x, l.z, l.c, l.s);
     ctx.globalCompositeOperation = "source-over";
   };
 

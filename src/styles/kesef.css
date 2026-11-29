@@ -71,18 +71,28 @@
 .ktl-thumb { position: absolute; top: 50%; left: 0; width: 26px; height: 16px; border-radius: 9px; background: #fff; transform: translate(-50%, -50%); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
 .ktl-time { font-size: 11px; color: rgba(246, 231, 223, 0.7); min-width: 38px; text-align: right; }
 
+/* Phones stack it: looks panel under the top bar, the phone in the gap (kesef.ts
+   fits it there), the shot's copy, then a compact timeline at the bottom. */
 @media (max-width: 900px) {
-  .kesef-copy { top: auto; bottom: calc(8.5vh + 150px); transform: none; width: auto; right: var(--pad); gap: 14px; }
+  .kesef-pin { --ktl-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .kesef-copy { top: auto; bottom: calc(var(--ktl-bottom) + 96px); transform: none; width: auto; right: var(--pad); gap: 14px; }
   .kesef-head { display: none; }
   .kesef .sec-label { display: none; }
-  .kesef-pin::after { background: linear-gradient(180deg, transparent 38%, rgba(13, 6, 4, 0.88) 70%, rgba(13, 6, 4, 0.92)); }
-  .kshot h3 { font-size: 30px; }
-  .kshot p { font-size: 15px; margin-top: 8px; }
-  .kesef-controls { top: calc(8.5vh + 14px); transform: none; left: 16px; right: 16px; justify-items: center; grid-auto-flow: row; gap: 8px; }
+  .kesef-pin::after { background: linear-gradient(180deg, transparent 48%, rgba(13, 6, 4, 0.86) 66%, rgba(13, 6, 4, 0.94)); }
+  .kshot h3 { font-size: 27px; }
+  .kshot p { font-size: 14.5px; line-height: 1.45; margin-top: 6px; }
+  .kesef-controls { top: 62px; transform: none; left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); justify-items: center; grid-auto-flow: row; gap: 8px; }
   .seg { grid-template-columns: repeat(4, auto); }
-  .seg button { min-width: 0; padding: 6px 10px; font-size: 12px; text-align: center; }
-  .swatches button { width: 20px; height: 20px; }
+  .seg button { min-width: 0; padding: 7px 10px; font-size: 12px; text-align: center; }
+  .swatches { gap: 10px; }
+  .swatches button { width: 26px; height: 26px; }
   .kesef-controls .mono { display: none; }
+  .ktimeline { left: var(--pad); right: var(--pad); width: auto; transform: none; bottom: var(--ktl-bottom); padding: 8px; gap: 8px; border-radius: 16px; }
+  .ktl-shots span { padding: 6px 0; font-size: 0; line-height: 1; }
+  .ktl-shots span b { font-size: 13px; line-height: 1; }
+  .ktl-play { width: 26px; height: 26px; font-size: 10px; }
+  /* solid tints: blurring the live WebGL frame behind three panels is costly */
+  .seg, .swatches, .ktimeline { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(20, 12, 9, 0.86); }
 }
 
 /* filmstrip of the real App Store art */

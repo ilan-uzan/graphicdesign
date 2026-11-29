@@ -27,6 +27,9 @@ export function initPreflight() {
     $('[data-pf="total"]').textContent = data.total.toLocaleString("en-US");
     initQuotes(data);
     initTerminal(data);
+    // the quote wall just added a few hundred pixels: every trigger below it
+    // (the log reveals, the landing's glide slope) was measured without them
+    ScrollTrigger.refresh();
   });
 }
 
@@ -254,6 +257,11 @@ function initQuotes(data: Data) {
     }
   }
   if (reduced) return;
+  // three endless tweens: run them only while the wall is on screen
+  tweens.forEach((t) => t.pause());
+  new IntersectionObserver(([e]) => tweens.forEach((t) => (e.isIntersecting ? t.resume() : t.pause())), {
+    rootMargin: "10% 0px",
+  }).observe(rows);
   whileVisible(rows, () => {
     const boost = 1 + Math.min(Math.abs(state.vel) * 0.18, 10);
     tweens.forEach((t) => t.timeScale(gsap.utils.interpolate(t.timeScale(), boost, 0.08)));

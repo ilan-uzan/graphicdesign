@@ -1,10 +1,4 @@
-import "@fontsource-variable/big-shoulders-display";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
-import "@fontsource-variable/jetbrains-mono";
-import "@fontsource-variable/geist";
-import "@fontsource-variable/nunito";
-
+import "./styles/fonts.css";
 import "./styles/base.css";
 import "./styles/sections.css";
 import "./styles/kesef.css";

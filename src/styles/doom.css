@@ -112,7 +112,9 @@
 .chunky-violet { background: var(--doom-violet); color: #fff; box-shadow: 0 6px 0 var(--doom-violet-deep); }
 .chunky-violet:active, .chunky-violet.is-down { box-shadow: 0 0 0 var(--doom-violet-deep); }
 .chunky:disabled { filter: grayscale(0.9); opacity: 0.45; cursor: not-allowed; transform: none; }
-.dp-rep { min-height: 96px; font-size: 22px; justify-content: flex-start; padding-left: 20px; text-align: left; }
+/* holding a rep is a press, not a scroll: with panning allowed, a thumb that
+   drifted a few pixels cancelled the pointer and the rep read as too fast */
+.dp-rep { min-height: 96px; font-size: 22px; justify-content: flex-start; padding-left: 20px; text-align: left; touch-action: none; }
 .dp-rep span { display: grid; }
 .dp-rep small { display: block; font-size: 13px; font-weight: 700; opacity: 0.6; }
 .dp-rep { flex-direction: row; }

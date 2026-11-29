@@ -19,7 +19,10 @@ npm run preview    # serves dist/ on http://localhost:4173
 ## Deploy
 
 `netlify.toml` holds the build settings and security headers (CSP allows
-`api.github.com` for the live star count). Either connect this folder's repo to
+`api.github.com` for the live star count). The one inline script in
+`index.html` (it raises the boot screen before the bundle loads) is allowed by
+its SHA-256 hash; `npm run build` fails if the script and the hash disagree, so
+after editing it, put the hash from the error message into the CSP. Either connect this folder's repo to
 the existing ilanuzan.dev site in Netlify, or run `npm run build` and drop
 `dist/` on the site's Deploys page.
 
@@ -28,6 +31,7 @@ the existing ilanuzan.dev site in Netlify, or run `npm run build` and drop
 | | |
 |---|---|
 | `index.html` | All copy and markup. The contact address lives once, in `.land-mail-link`; scripts read it from there |
+| `src/styles/fonts.css` | Latin and latin-ext faces only; `vite.config.ts` preloads the four the boot screen and hero need |
 | `src/core.ts` | Lenis + ScrollTrigger, shared state, and the zones that pick the theme, HUD label and heading per section |
 | `src/hud.ts` | Heading, airspeed and altitude tapes, sortie label, UTC clock |
 | `src/hero.ts` | Contour-line terrain, runway and starfield shader; the attitude HUD that banks with the pointer |

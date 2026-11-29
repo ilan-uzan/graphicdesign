@@ -11,8 +11,15 @@ export async function boot(glReady: Promise<void>) {
   try {
     seen = sessionStorage.getItem(KEY) === "1";
   } catch {}
-  if (reduced || seen) {
+  // The checklist is the loading screen (index.html raises it before this
+  // bundle arrives). If the bundle itself took this long, the visitor has
+  // waited enough: open the canopy now instead of running the checklist.
+  const slow = performance.now() > 6000;
+  if (reduced || seen || slow) {
     html.classList.add("booted");
+    try {
+      sessionStorage.setItem(KEY, "1");
+    } catch {}
     return;
   }
 

@@ -2,6 +2,7 @@
 <html lang="en" data-theme="night">
 <head>
   <meta charset="utf-8" />
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("iu-booted")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("booted")}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Ilan Uzan · iOS Engineer</title>
   <meta name="description" content="Ilan Uzan builds iPhone apps end to end. Kesef and DoomPush are live on the App Store; App Store Preflight is his open-source tool that checks apps against every App Review Guideline." />
@@ -44,6 +45,8 @@
         "operatingSystem": "iOS",
         "applicationCategory": "DesignApplication",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "softwareVersion": "1.4.2",
+        "datePublished": "2026-06-14",
         "url": "https://apps.apple.com/app/id6763616119",
         "author": { "@id": "https://ilanuzan.dev/#ilan" }
       },
@@ -52,6 +55,9 @@
         "name": "Doompush: Push Up App Blocker",
         "operatingSystem": "iOS",
         "applicationCategory": "HealthApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "softwareVersion": "2.0.2",
+        "datePublished": "2026-11-04",
         "url": "https://apps.apple.com/app/id6809687436",
         "author": { "@id": "https://ilanuzan.dev/#ilan" }
       },
@@ -119,8 +125,8 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4v24M12 4v14a8 8 0 0 0 16 0V4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
       <span>ilanuzan.dev</span>
     </a>
-    <button class="cmdk-btn" type="button" data-open-palette aria-label="Open command menu">
-      <kbd>⌘</kbd><kbd>K</kbd>
+    <button class="cmdk-btn" type="button" data-open-palette aria-label="Open the menu">
+      <kbd>⌘</kbd><kbd>K</kbd><span class="cmdk-touch">Menu</span>
     </button>
   </header>
 
@@ -193,7 +199,7 @@
         </div>
         <div class="stat">
           <dt>Preflight stars on GitHub, live</dt>
-          <dd><span class="star" aria-hidden="true">★</span><span data-stars data-count="66">0</span></dd>
+          <dd><span class="star" aria-hidden="true">★</span><span data-stars data-count="68">0</span></dd>
         </div>
         <div class="stat">
           <dt>Languages I work in</dt>
@@ -212,7 +218,7 @@
         <div class="kesef-copy">
           <p class="sec-label mono"><span>01</span> Sortie · Kesef</p>
           <div class="kesef-head">
-            <img class="kesef-icon" src="/icons/kesef-icon@2x.webp" alt="Kesef app icon" width="72" height="72">
+            <img class="kesef-icon" src="/icons/kesef-icon@2x.webp" alt="Kesef app icon" width="72" height="72" loading="lazy" decoding="async">
             <div>
               <h2 class="kesef-title">Kesef</h2>
               <p class="kesef-sub mono">Mockups &amp; Screenshots · iPhone &amp; iPad</p>
@@ -285,8 +291,8 @@
 
       <div class="kesef-specs">
         <dl class="spec">
-          <div><dt>Status</dt><dd>Live on the App Store since June 2026</dd></div>
-          <div><dt>Version</dt><dd>1.4.2</dd></div>
+          <div><dt>Status</dt><dd>Live on the App Store since June 14, 2026</dd></div>
+          <div><dt>Version</dt><dd>1.4.2, released November 5, 2026</dd></div>
           <div><dt>Price</dt><dd>Free. Unlimited exports, no watermark</dd></div>
           <div><dt>Export</dt><dd>3× PNG, H.264 MP4, Cinema up to 4K</dd></div>
           <div><dt>Built with</dt><dd>SwiftUI · SceneKit · Metal · AVFoundation · MCP</dd></div>
@@ -306,13 +312,13 @@
           </div>
           <div class="doom-iris-cream">
             <div class="doom-hatch">
-              <img class="hatch-egg" src="/doom/egg.webp" alt="" width="360" height="360">
-              <img class="hatch-cracked" src="/doom/egg_cracked.webp" alt="" width="360" height="360">
-              <img class="hatch-baby" src="/doom/hatchling_thriving.webp" alt="" width="480" height="480">
+              <img class="hatch-egg" src="/doom/egg.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+              <img class="hatch-cracked" src="/doom/egg_cracked.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+              <img class="hatch-baby" src="/doom/hatchling_thriving.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
               <div class="hatch-flash"></div>
             </div>
             <div class="doom-intro">
-              <img class="doom-logo" src="/doom/logo_word.webp" alt="doompush" width="640" height="132">
+              <img class="doom-logo" src="/doom/logo_word.webp" alt="doompush" width="640" height="132" loading="lazy" decoding="async">
               <h2 class="doom-title">Push-ups unlock your apps.</h2>
               <p class="doom-lede">DoomPush locks the apps you open without deciding to. To get back in, prop the phone up and do real push-ups or squats. The camera counts every rep, and a creature lives on the time you earn.</p>
             </div>
@@ -330,20 +336,20 @@
         <div class="doom-play-head">
           <p class="doom-kicker">Try it. The rules are the app's.</p>
           <h3>Earn your scroll.</h3>
-          <p>Hold the button for a push-up. Like the app, a rep has to last 0.6 seconds and you need 0.4 seconds between reps, so mashing earns nothing. Each push-up banks 30 seconds. Then spend them.</p>
+          <p>Hold the button for a push-up. Like the app, a rep has to last 0.6 seconds and you need 0.4 seconds between reps, so mashing earns nothing. Each push-up banks 30 seconds, the app&rsquo;s starting rate. Then spend them.</p>
         </div>
 
         <div class="doom-play-grid">
           <div class="dp-stage" data-mood="critical">
-            <img class="dp-scene" src="/doom/scene_day.webp" alt="" width="1400" height="1400">
+            <img class="dp-scene" src="/doom/scene_day.webp" alt="" width="1400" height="1400" loading="lazy" decoding="async">
             <div class="dp-top">
-              <span class="dp-pill dp-streak"><img src="/doom/flame.webp" alt="" width="20" height="20"><b data-dp="reps">0</b> reps</span>
-              <span class="dp-pill dp-window"><img src="/doom/ic_unlock.webp" alt="" width="20" height="20">Unlocked · <b data-dp="window">0:00</b></span>
-              <span class="dp-pill dp-bank"><img src="/doom/ic_hourglass.webp" alt="" width="20" height="20"><b data-dp="bank">0m 00s</b> banked</span>
+              <span class="dp-pill dp-streak"><img src="/doom/flame.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><b data-dp="reps">0</b> reps</span>
+              <span class="dp-pill dp-window"><img src="/doom/ic_unlock.webp" alt="" width="20" height="20" loading="lazy" decoding="async">Unlocked · <b data-dp="window">0:00</b></span>
+              <span class="dp-pill dp-bank"><img src="/doom/ic_hourglass.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><b data-dp="bank">0m 00s</b> banked</span>
             </div>
             <div class="dp-creature-wrap">
-              <img class="dp-creature" src="/doom/hatchling_critical.webp" alt="Your creature, a purple hatchling, looking worried" width="480" height="480">
-              <img class="dp-flash" src="/doom/hatchling_flash.webp" alt="" width="480" height="480">
+              <img class="dp-creature" src="/doom/hatchling_critical.webp" alt="Your creature, a purple hatchling, looking worried" width="480" height="480" loading="lazy" decoding="async">
+              <img class="dp-flash" src="/doom/hatchling_flash.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
             </div>
             <div class="dp-health">
               <p data-dp="mood">Barely hanging on. Move!</p>
@@ -354,7 +360,7 @@
               <p data-dp="evo-sub">Wings are budding. Keep showing up.</p>
             </div>
             <div class="dp-shield" aria-hidden="true">
-              <img src="/doom/ic_shield.webp" alt="" width="64" height="64">
+              <img src="/doom/ic_shield.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
               <p class="dp-shield-title">Earn your scroll</p>
               <p class="dp-shield-sub">Open Doompush and do a few reps to unlock your time.</p>
             </div>
@@ -375,13 +381,13 @@
             <p class="dp-note">In the demo a minute of unlock lasts a second, so you can watch the shield come back.</p>
 
             <ol class="dp-ladder" aria-label="Evolution stages">
-              <li data-stage="0" class="is-reached"><img src="/doom/hatchling_thriving.webp" alt="" width="48" height="48"><span>Hatchling</span><em>0</em></li>
-              <li data-stage="1"><img src="/doom/sprout_thriving.webp" alt="" width="48" height="48"><span>Sprout</span><em>20</em></li>
-              <li data-stage="2"><img src="/doom/adept_thriving.webp" alt="" width="48" height="48"><span>Adept</span><em>100</em></li>
-              <li data-stage="3"><img src="/doom/ascended_thriving.webp" alt="" width="48" height="48"><span>Ascended</span><em>300</em></li>
-              <li data-stage="4"><img src="/doom/legendary_thriving.webp" alt="" width="48" height="48"><span>Legendary</span><em>800</em></li>
-              <li data-stage="5" class="is-locked"><img src="/doom/titan_flash.webp" alt="" width="48" height="48"><span>Titan</span><em>2,000 + 30-day streak</em></li>
-              <li data-stage="6" class="is-locked"><img src="/doom/mythic_flash.webp" alt="" width="48" height="48"><span>Mythic</span><em>5,000 + 100-day streak</em></li>
+              <li data-stage="0" class="is-reached"><img src="/doom/hatchling_thriving.webp" alt="" width="48" height="48" loading="lazy" decoding="async"><span>Hatchling</span><em>0</em></li>
+              <li data-stage="1"><img src="/doom/sprout_thriving.webp" alt="" width="48" height="48" loading="lazy" decoding="async"><span>Sprout</span><em>20</em></li>
+              <li data-stage="2"><img src="/doom/adept_thriving.webp" alt="" width="48" height="48" loading="lazy" decoding="async"><span>Adept</span><em>100</em></li>
+              <li data-stage="3"><img src="/doom/ascended_thriving.webp" alt="" width="48" height="48" loading="lazy" decoding="async"><span>Ascended</span><em>300</em></li>
+              <li data-stage="4"><img src="/doom/legendary_thriving.webp" alt="" width="48" height="48" loading="lazy" decoding="async"><span>Legendary</span><em>800</em></li>
+              <li data-stage="5" class="is-locked"><img src="/doom/titan_flash.webp" alt="" width="48" height="48" loading="lazy" decoding="async"><span>Titan</span><em>2,000 + 30-day streak</em></li>
+              <li data-stage="6" class="is-locked"><img src="/doom/mythic_flash.webp" alt="" width="48" height="48" loading="lazy" decoding="async"><span>Mythic</span><em>5,000 + 100-day streak</em></li>
             </ol>
             <p class="dp-note">Thresholds are the app's lifetime reps. Here each rep counts 40 toward evolution so you can see it grow. Titan and Mythic need streaks a browser tab can't give you.</p>
           </div>
@@ -406,19 +412,20 @@
       </div>
 
       <div class="doom-facts">
-        <article><img src="/doom/ic_camera.webp" alt="" width="56" height="56"><h4>The camera counts, not the honour system.</h4><p>Vision tracks your pose on the phone. A rep has to take 0.6 seconds, and the released app has no manual counter to fake.</p></article>
-        <article><img src="/doom/ic_lock.webp" alt="" width="56" height="56"><h4>Real blocking.</h4><p>Apps are shielded with Apple's Screen Time framework. There is no "ignore for 15 minutes" button.</p></article>
-        <article><img src="/doom/ic_heart.webp" alt="" width="56" height="56"><h4>A creature that notices.</h4><p>Reps feed it and spending drains it. Seven stages, from Hatchling to Mythic.</p></article>
-        <article><img src="/doom/ic_hourglass.webp" alt="" width="56" height="56"><h4>On the Lock Screen.</h4><p>Widgets, plus a Live Activity that counts down your unlocked time in the Dynamic Island.</p></article>
-        <article><img src="/doom/ic_crown.webp" alt="" width="56" height="56"><h4>Siri and Shortcuts.</h4><p>"Earn screen time in Doompush." App Intents, and Control Center buttons to earn or spend.</p></article>
-        <article><img src="/doom/ic_shield.webp" alt="" width="56" height="56"><h4>Private by design.</h4><p>No account, no sign-in. The camera feed is never recorded or uploaded, and blocked app names never leave the phone.</p></article>
+        <article><img src="/doom/ic_camera.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><h4>The camera counts, not the honour system.</h4><p>Vision tracks your pose on the phone. A rep has to take 0.6 seconds, and the released app has no manual counter to fake.</p></article>
+        <article><img src="/doom/ic_lock.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><h4>Real blocking.</h4><p>Apps are shielded with Apple's Screen Time framework. There is no "ignore for 15 minutes" button.</p></article>
+        <article><img src="/doom/ic_heart.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><h4>A creature that notices.</h4><p>Reps feed it and spending drains it. Seven stages, from Hatchling to Mythic.</p></article>
+        <article><img src="/doom/ic_hourglass.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><h4>On the Lock Screen.</h4><p>Widgets, plus a Live Activity that counts down your unlocked time in the Dynamic Island.</p></article>
+        <article><img src="/doom/ic_crown.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><h4>Siri and Shortcuts.</h4><p>"Earn screen time in Doompush." App Intents, and Control Center buttons to earn or spend.</p></article>
+        <article><img src="/doom/ic_shield.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><h4>Private by design.</h4><p>No account, no sign-in. The camera feed is never recorded or uploaded, and blocked app names never leave the phone.</p></article>
       </div>
 
       <div class="doom-foot">
         <dl class="spec spec-doom">
-          <div><dt>Status</dt><dd>Live on the App Store since November 2026</dd></div>
-          <div><dt>Version</dt><dd>2.0.2</dd></div>
-          <div><dt>Languages</dt><dd>English, French, German, Hebrew, Italian, Japanese, Korean, Portuguese, Spanish</dd></div>
+          <div><dt>Status</dt><dd>Live on the App Store since November 4, 2026</dd></div>
+          <div><dt>Version</dt><dd>2.0.2, released November 24, 2026</dd></div>
+          <div><dt>Price</dt><dd>Free download. Doompush Premium is $6.99 a month or $29.99 a year, and every plan starts with a 3-day free trial</dd></div>
+          <div><dt>Languages</dt><dd>10: English, French, German, Hebrew, Italian, Japanese, Korean, Portuguese (Brazil), Spanish and Mexican Spanish</dd></div>
           <div><dt>Built with</dt><dd>SwiftUI · Vision · Screen Time API · WidgetKit · ActivityKit · App Intents · StoreKit 2 · HealthKit</dd></div>
         </dl>
         <a class="store-btn store-btn-doom" href="https://apps.apple.com/app/id6809687436" target="_blank" rel="noopener">
@@ -484,7 +491,7 @@
         <div class="pf-cards">
           <a class="gh-card" href="https://github.com/ilan-uzan/app-store-preflight" target="_blank" rel="noopener">
             <span class="gh-name mono">ilan-uzan / app-store-preflight</span>
-            <span class="gh-row"><span>★ <b data-stars>66</b> stars</span><span>⑂ <b data-forks>8</b> forks</span><span>MIT</span></span>
+            <span class="gh-row"><span>★ <b data-stars>68</b> stars</span><span>⑂ <b data-forks>8</b> forks</span><span>MIT</span></span>
             <span class="gh-go">View on GitHub ↗</span>
           </a>
           <div class="pf-backtest">

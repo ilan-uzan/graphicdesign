@@ -1,4 +1,4 @@
-import { $, $$, clamp, gsap, mapRange, reduced, ScrollTrigger, isNarrow } from "./core";
+import { $, $$, clamp, gsap, mapRange, reduced, ScrollTrigger, isNarrow, whenNear } from "./core";
 
 /* DoomPush, in miniature. The rules are the app's (PoseRepCounter,
    DifficultyScaler, AvatarState, HomeCards): a rep must last 0.6 s with
@@ -113,8 +113,17 @@ function initPlayground() {
   const part = h >= 5 && h < 8 ? "dawn" : h >= 8 && h < 17 ? "day" : h >= 17 && h < 20 ? "dusk" : "night";
   scene.src = `/doom/scene_${part}.webp`;
 
-  // preload every look so evolutions never flash empty
-  STAGES.forEach((s) => (["thriving", "neutral", "struggling", "critical", "flash"] as const).forEach((m) => (new Image().src = `/doom/${s.key}_${m}.webp`)));
+  // preload every look so evolutions never flash empty, but only once the
+  // playground is close: 25 images on page load cost phones ~600 KB up front
+  whenNear(root, "100% 0px").then(() =>
+    STAGES.forEach((s) =>
+      (["thriving", "neutral", "struggling", "critical", "flash"] as const).forEach((m) => {
+        const img = new Image();
+        img.decoding = "async";
+        img.src = `/doom/${s.key}_${m}.webp`;
+      }),
+    ),
+  );
 
   let reps = 0;
   let bank = 0; // seconds

@@ -40,7 +40,8 @@
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --pad: clamp(20px, 4.2vw, 72px);
+  /* viewport-fit=cover: in landscape the notch side needs its inset back */
+  --pad: max(clamp(20px, 4.2vw, 72px), env(safe-area-inset-left), env(safe-area-inset-right));
   --hud-c: var(--hud);
   --chrome-ink: var(--ink);
   --chrome-bg: #05070a;
@@ -111,14 +112,19 @@ html.lenis, html.lenis body { height: auto; }
   color: var(--hud-c);
 }
 
-/* grain over everything, cheap and static */
+/* grain over everything, static. It covers the viewport only (it used to be
+   four viewports big), and touch screens skip the overlay blend, which made the
+   compositor re-blend the whole page, WebGL included, on every scrolled frame. */
 body::after {
   content: "";
-  position: fixed; inset: -50%;
+  position: fixed; inset: 0;
   z-index: 90; pointer-events: none;
   opacity: 0.06;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   mix-blend-mode: overlay;
+}
+@media (hover: none) {
+  body::after { mix-blend-mode: normal; opacity: 0.035; }
 }
 
 /* ------------------------------------------------------------------ boot */
@@ -148,6 +154,10 @@ body::after {
 }
 html.booted .boot { display: none; }
 html:not(.js) .boot { display: none; }
+/* index.html raises the boot screen before the bundle loads; if the bundle
+   never runs, don't leave the page behind a closed canopy */
+html.js:not(.booted) .boot { animation: boot-failsafe 0s linear 12s forwards; }
+@keyframes boot-failsafe { to { visibility: hidden; } }
 
 /* ------------------------------------------------------------------ top bar */
 .topbar {
@@ -166,6 +176,13 @@ html:not(.js) .boot { display: none; }
 html:not(.at-top) .topbar::before { opacity: 0.92; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-mono); font-size: 13px; letter-spacing: 0.04em; }
 .brand svg { width: 22px; height: 22px; color: var(--hud-c); }
+.cmdk-touch { display: none; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+@media (hover: none) and (pointer: coarse) {
+  .cmdk-btn { padding: 9px 14px; }
+  .cmdk-btn kbd { display: none; }
+  .cmdk-touch { display: inline; }
+  .palette-hint { display: none; }
+}
 .cmdk-btn {
   display: inline-flex; gap: 4px; align-items: center;
   padding: 6px 8px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--chrome-ink) 22%, transparent);
@@ -179,7 +196,7 @@ kbd {
 }
 
 .waypoints {
-  position: fixed; z-index: 61; left: 50%; bottom: 18px; transform: translateX(-50%);
+  position: fixed; z-index: 61; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   display: flex; gap: 4px; padding: 5px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--bg) 55%, transparent);
@@ -267,9 +284,10 @@ html[data-theme="doom"] .hud-readout { background: rgba(251, 247, 238, 0.85); }
 .hud-speed .hud-readout { right: 14px; }
 .hud-alt .hud-readout { left: 14px; }
 .hud-foot {
-  position: absolute; left: 44px; right: 44px; bottom: 26px;
+  position: absolute; left: 44px; right: 44px; bottom: calc(26px + env(safe-area-inset-bottom));
   display: flex; justify-content: space-between; align-items: center;
   font-size: 10px; letter-spacing: 0.16em; opacity: 0.85;
+  transition: opacity 0.4s var(--ease);
 }
 
 @media (max-width: 1100px) {
@@ -278,7 +296,10 @@ html[data-theme="doom"] .hud-readout { background: rgba(251, 247, 238, 0.85); }
 @media (max-width: 900px) {
   .hud-heading { display: none; }
   .waypoints { display: none; }
-  .hud-foot { left: 30px; right: 30px; bottom: 22px; }
+  .hud-foot { left: max(30px, env(safe-area-inset-left)); right: max(30px, env(safe-area-inset-right)); bottom: calc(22px + env(safe-area-inset-bottom)); }
+  /* on a phone the readout sat on top of body text: show it where you fly
+     (take-off and landing), hide it over the work */
+  html:not(.hud-loud) .hud-foot { opacity: 0; }
 }
 
 /* ------------------------------------------------------------------ shared bits */
@@ -289,6 +310,10 @@ html[data-theme="doom"] .hud-readout { background: rgba(251, 247, 238, 0.85); }
 }
 .spec dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); padding-top: 3px; }
 .spec dd { color: var(--ink); }
+/* phones: label over value, so long values get the full width */
+@media (max-width: 600px) {
+  .spec > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 0; }
+}
 
 .store-btn {
   display: inline-flex; align-items: center; gap: 14px;
@@ -321,7 +346,7 @@ html.cursor-down .cursor i { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
 
 /* ------------------------------------------------------------------ toast */
 .toast {
-  position: fixed; left: 50%; bottom: 76px; z-index: 120;
+  position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 120;
   transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
   padding: 10px 16px; border-radius: 999px;
   background: var(--hud); color: #031208; font-weight: 600;

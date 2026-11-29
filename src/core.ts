@@ -67,6 +67,15 @@ export function initScroll() {
     },
     { passive: true },
   );
+  // a finger isn't a cursor: once it lifts, level the wings again instead of
+  // staying banked toward wherever the last tap landed
+  const recentre = (e: PointerEvent) => {
+    if (e.pointerType === "mouse") return;
+    state.mx = 0;
+    state.my = 0;
+  };
+  window.addEventListener("pointerup", recentre, { passive: true });
+  window.addEventListener("pointercancel", recentre, { passive: true });
 
   document.addEventListener("click", (e) => {
     const a = (e.target as Element).closest('a[href^="#"]') as HTMLAnchorElement | null;
@@ -95,10 +104,21 @@ export function scrollToTarget(target: HTMLElement | number) {
 
 /* ------------------------------------------------------------------ zones
    Every element with data-theme / data-label / data-hdg is a zone; the deepest
-   one under the middle of the viewport decides the chrome. Cheap: a handful of
-   rects per frame. */
-type Zone = { el: HTMLElement; depth: number };
+   one under the middle of the viewport decides the chrome. Zones are top-level
+   sections (or blocks inside them), never inside a pinned element, so their
+   page offsets only move when the layout does: they are measured then, not
+   every frame (a rect read per frame forced a layout after every style write). */
+type Zone = { el: HTMLElement; depth: number; top: number; bottom: number };
 let zones: Zone[] = [];
+
+function measureZones() {
+  const y = window.scrollY;
+  for (const z of zones) {
+    const r = z.el.getBoundingClientRect();
+    z.top = r.top + y;
+    z.bottom = r.bottom + y;
+  }
+}
 const listeners: Array<(z: { theme: string; label: string; hdg: number; id: string }) => void> = [];
 let current = { theme: "", label: "", hdg: 360, id: "" };
 
@@ -112,8 +132,13 @@ export function initZones() {
     .map((el) => {
       let depth = 0;
       for (let p = el.parentElement; p; p = p.parentElement) depth++;
-      return { el, depth };
+      return { el, depth, top: 0, bottom: 0 };
     });
+  measureZones();
+  ScrollTrigger.addEventListener("refresh", measureZones);
+  // content that arrives late (the quote wall, lazy images) moves everything below it
+  const main = document.querySelector("main");
+  if (main) new ResizeObserver(() => measureZones()).observe(main);
   gsap.ticker.add(updateZones);
 }
 
@@ -122,8 +147,7 @@ function pick(attr: string, mid: number): HTMLElement | null {
   let bestDepth = -1;
   for (const z of zones) {
     if (!z.el.hasAttribute(attr)) continue;
-    const r = z.el.getBoundingClientRect();
-    if (r.top <= mid && r.bottom > mid && z.depth > bestDepth) {
+    if (z.top <= mid && z.bottom > mid && z.depth > bestDepth) {
       best = z.el;
       bestDepth = z.depth;
     }
@@ -131,8 +155,9 @@ function pick(attr: string, mid: number): HTMLElement | null {
   return best;
 }
 
+let atTop: boolean | null = null;
 function updateZones() {
-  const mid = window.innerHeight * 0.5;
+  const mid = window.scrollY + window.innerHeight * 0.5;
   const themeEl = pick("data-theme", mid);
   const labelEl = pick("data-label", mid);
   const hdgEl = pick("data-hdg", mid);
@@ -144,7 +169,8 @@ function updateZones() {
     id: sectionEl?.dataset.section ?? "",
   };
   if (next.theme !== current.theme) document.documentElement.dataset.theme = next.theme;
-  document.documentElement.classList.toggle("at-top", window.scrollY < window.innerHeight * 0.6);
+  const top = window.scrollY < window.innerHeight * 0.6;
+  if (top !== atTop) document.documentElement.classList.toggle("at-top", (atTop = top));
   if (next.theme !== current.theme || next.label !== current.label || next.hdg !== current.hdg || next.id !== current.id) {
     current = next;
     listeners.forEach((fn) => fn(current));
