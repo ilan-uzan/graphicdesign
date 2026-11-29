@@ -128,3 +128,21 @@
 .pf-backtest .mono { color: var(--term-warn); font-size: 10.5px; margin-bottom: 8px; }
 .pf-backtest p:last-child { color: rgba(207, 216, 210, 0.8); font-size: 15.5px; }
 @media (max-width: 900px) { .pf-foot { grid-template-columns: minmax(0, 1fr); } }
+/* phones: the install block and the two cards under it took more than a
+   screen for a few lines of content; tighten them and the gap after */
+@media (max-width: 600px) {
+  .pf-foot { gap: 18px; padding-top: 40px; padding-bottom: 72px; }
+  .pf-install { gap: 10px; }
+  .cmd { gap: 8px; padding: 7px 7px 7px 12px; border-radius: 10px; }
+  .cmd code { font-size: 12px; }
+  .cmd button { padding: 7px 11px; font-size: 10px; }
+  .pf-small { font-size: 13.5px; }
+  .pf-cards { gap: 10px; }
+  .gh-card { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; padding: 14px 16px; border-radius: 14px; }
+  .gh-name { grid-column: 1 / -1; font-size: 12px; }
+  .gh-row { gap: 12px; font-size: 12px; }
+  .gh-go { font-size: 14px; white-space: nowrap; }
+  .pf-backtest { padding: 14px 16px; border-radius: 14px; }
+  .pf-backtest .mono { margin-bottom: 6px; }
+  .pf-backtest p:last-child { font-size: 14px; line-height: 1.45; }
+}
