@@ -11,10 +11,20 @@
    (ChromeOS) share the Times New Roman/Arial metrics. */
 @font-face {
   font-family: 'Instrument Serif Fallback';
+  font-style: normal;
   src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('Tinos');
   size-adjust: 82.34%;
   ascent-override: 120.2%;
   descent-override: 37.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  font-style: italic;
+  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'), local('Tinos Italic');
+  size-adjust: 85.77%;
+  ascent-override: 115.4%;
+  descent-override: 36.1%;
   line-gap-override: 0%;
 }
 @font-face {
