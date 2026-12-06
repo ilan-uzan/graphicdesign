@@ -35,23 +35,29 @@ let glDone: () => void = () => {};
 const glReady = new Promise<void>((r) => (glDone = r));
 const hero = initHero(() => glDone());
 
+// what the first screen needs, now
 initZones();
 initHud();
 initBrief();
 initCounters();
-initKesef();
-initDoom();
-initPreflight();
-initLog();
-initLand();
 initCopy();
-initCursor();
 initPalette();
-initExtras();
-initRepoStats();
-watchLowPower();
 
-boot(glReady).then(() => {
+// everything below the fold, one section per task, so no single task blocks input for long
+const yieldToMain = () =>
+  new Promise<void>((r) => {
+    const s = (globalThis as { scheduler?: { yield?: () => Promise<void> } }).scheduler;
+    if (s?.yield) s.yield().then(r);
+    else setTimeout(r, 0);
+  });
+const rest = (async () => {
+  for (const init of [initKesef, initDoom, initPreflight, initLog, initLand, initCursor, initExtras, initRepoStats, watchLowPower]) {
+    await yieldToMain();
+    init();
+  }
+})();
+
+Promise.all([boot(glReady), rest]).then(() => {
   hero.intro();
   ScrollTrigger.refresh();
   if (deepLink) setTimeout(() => scrollToTarget(deepLink), 400);

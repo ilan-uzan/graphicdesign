@@ -2,6 +2,12 @@ import { $, $$, gsap, perf, reduced } from "./core";
 
 export function initHero(onReady: () => void) {
   buildLadder();
+  // no GPU (html.low-gl, set by index.html): the terrain would sit still anyway, so
+  // show a frame of it rendered on a real GPU instead of compiling shaders on the CPU
+  if (perf.low) {
+    onReady();
+    return { intro };
+  }
   // three.js is ~550 kB: fetch it alongside, not inside, the first bundle
   import("./hero-gl")
     .then((m) => m.startHeroGL(onReady))
