@@ -167,8 +167,8 @@ export function initKesef() {
   // the 3D scene loads only when you get close
   let scene: import("./kesef-scene").KesefScene | null = null;
   whenNear(section, "120% 0px").then(async () => {
-    const { createKesefScene } = await import("./kesef-scene");
     try {
+      const { createKesefScene } = await import("./kesef-scene");
       scene = createKesefScene(canvas, ["/kesef/screen-1.webp", "/kesef/screen-2.webp", "/kesef/screen-3.webp"]);
     } catch {
       return;

@@ -161,20 +161,22 @@ function initPlayground() {
     });
   };
 
+  let evolveTl: gsap.core.Timeline | null = null;
   const evolve = (to: number) => {
+    evolveTl?.kill();
     evolving = true;
     stage.classList.add("is-evolving");
     out.evoTitle.textContent = `Evolved to ${STAGES[to].name}!`;
     out.evoSub.textContent = STAGES[to].sub;
     flashImg.src = `/doom/${STAGES[to].key}_flash.webp`;
     say(`Evolved to ${STAGES[to].name}!`);
-    const tl = gsap.timeline({
+    const tl = (evolveTl = gsap.timeline({
       onComplete() {
         evolving = false;
         stage.classList.remove("is-evolving");
         render();
       },
-    });
+    }));
     tl.to(flashImg, { opacity: 1, duration: 0.25, ease: "power2.in" })
       .add(() => {
         creature.src = `/doom/${STAGES[to].key}_thriving.webp`;

@@ -1,0 +1,4 @@
+Contact: mailto:ilan@kesefplus.app
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en, he
+Canonical: https://ilanuzan.dev/.well-known/security.txt

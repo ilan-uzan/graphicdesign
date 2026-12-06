@@ -5,7 +5,7 @@
   <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("iu-booted")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("booted")}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Ilan Uzan · iOS Engineer</title>
-  <meta name="description" content="Ilan Uzan builds iPhone apps end to end. Kesef and DoomPush are live on the App Store; App Store Preflight is his open-source tool that checks apps against every App Review Guideline." />
+  <meta name="description" content="iOS engineer Ilan Uzan builds iPhone apps end to end: Kesef and DoomPush on the App Store, and App Store Preflight, an open-source App Review checker." />
   <link rel="canonical" href="https://ilanuzan.dev/" />
   <meta name="theme-color" content="#05070a" />
   <meta name="color-scheme" content="dark" />
@@ -15,13 +15,15 @@
   <meta property="og:url" content="https://ilanuzan.dev/" />
   <meta property="og:title" content="Ilan Uzan · iOS Engineer" />
   <meta property="og:description" content="Two apps live on the App Store and an open-source tool that checks yours before Apple does." />
-  <meta property="og:image" content="https://ilanuzan.dev/og.png" />
+  <meta property="og:image" content="https://ilanuzan.dev/og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="Ilan Uzan, iOS engineer: Kesef, DoomPush and App Store Preflight" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ilan Uzan · iOS Engineer" />
   <meta name="twitter:description" content="Two apps live on the App Store and an open-source tool that checks yours before Apple does." />
-  <meta name="twitter:image" content="https://ilanuzan.dev/og.png" />
+  <meta name="twitter:image" content="https://ilanuzan.dev/og.jpg" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -191,15 +193,15 @@
       <dl class="brief-stats">
         <div class="stat">
           <dt>Apps live on the App Store</dt>
-          <dd><span data-count="2" data-pad="2">00</span></dd>
+          <dd><span data-count="2" data-pad="2">02</span></dd>
         </div>
         <div class="stat">
           <dt>Checks in App Store Preflight, each quoting Apple</dt>
-          <dd><span data-count="1774">0</span></dd>
+          <dd><span data-count="1774">1,774</span></dd>
         </div>
         <div class="stat">
           <dt>Preflight stars on GitHub, live</dt>
-          <dd><span class="star" aria-hidden="true">★</span><span data-stars data-count="68">0</span></dd>
+          <dd><span class="star" aria-hidden="true">★</span><span data-stars data-count="73">73</span></dd>
         </div>
         <div class="stat">
           <dt>Languages I work in</dt>
@@ -276,7 +278,7 @@
         </div>
       </div>
 
-      <div class="filmstrip" aria-label="Kesef on the App Store">
+      <div class="filmstrip" role="region" aria-label="Kesef on the App Store">
         <div class="filmstrip-track">
           <img src="/kesef/poster-0.webp" alt="App Store screenshot: A foldable in true 3D. Every angle is yours." width="600" height="1305" loading="lazy">
           <img src="/kesef/ipad-0.webp" alt="App Store screenshot on iPad: Device mockups in seconds." width="900" height="1201" loading="lazy">
@@ -356,8 +358,8 @@
               <div class="dp-bar"><i data-dp="bar"></i></div>
             </div>
             <div class="dp-evolve" role="status" aria-live="polite">
-              <h4 data-dp="evo-title">Evolved to Sprout!</h4>
-              <p data-dp="evo-sub">Wings are budding. Keep showing up.</p>
+              <h4 data-dp="evo-title"></h4>
+              <p data-dp="evo-sub"></p>
             </div>
             <div class="dp-shield" aria-hidden="true">
               <img src="/doom/ic_shield.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
@@ -473,7 +475,7 @@
         </div>
       </div>
 
-      <div class="quotes" aria-label="A sample of the Apple text Preflight quotes">
+      <div class="quotes" role="region" aria-label="A sample of the Apple text Preflight quotes">
         <div class="quotes-head">
           <h3>The one rule: nothing is invented.</h3>
           <p>Every check quotes Apple word for word, from the App Review Guidelines, App Store Connect Help and the developer documentation. CI fails if any of the 10,916 quoted passages doesn't appear verbatim in Apple's own text.</p>
@@ -491,7 +493,7 @@
         <div class="pf-cards">
           <a class="gh-card" href="https://github.com/ilan-uzan/app-store-preflight" target="_blank" rel="noopener">
             <span class="gh-name mono">ilan-uzan / app-store-preflight</span>
-            <span class="gh-row"><span>★ <b data-stars>68</b> stars</span><span>⑂ <b data-forks>8</b> forks</span><span>MIT</span></span>
+            <span class="gh-row"><span>★ <b data-stars>73</b> stars</span><span>⑂ <b data-forks>9</b> forks</span><span>MIT</span></span>
             <span class="gh-go">View on GitHub ↗</span>
           </a>
           <div class="pf-backtest">

@@ -1,4 +1,4 @@
-import { $, $$, copy, finePointer, gsap, reduced, scrollToTarget, ScrollTrigger, state, toast, lerp } from "./core";
+import { $, $$, copy, finePointer, gsap, reduced, scrollToTarget, ScrollTrigger, state, toast, lerp, lenis } from "./core";
 
 /** The contact address lives once, in the page's contact link. */
 const contactAddress = () => ($<HTMLAnchorElement>(".land-mail-link")?.textContent ?? "").trim();
@@ -38,12 +38,14 @@ export function initBrief() {
 /* ------------------------------------------------------------------ counters */
 export function initCounters() {
   $$("[data-count]").forEach((el) => {
+    const pad = Number(el.dataset.pad ?? 0);
+    const fmt = (v: number) => {
+      const s = Math.round(v).toLocaleString("en-US");
+      return pad ? s.padStart(pad, "0") : s;
+    };
+    // the HTML ships the real figure for crawlers and link previews; the count-up starts from zero
+    if (!reduced) el.textContent = fmt(0);
     const run = () => {
-      const pad = Number(el.dataset.pad ?? 0);
-      const fmt = (v: number) => {
-        const s = Math.round(v).toLocaleString("en-US");
-        return pad ? s.padStart(pad, "0") : s;
-      };
       // the target is read on every frame: the live star count can land mid-count
       const to = () => Number(el.dataset.count);
       if (reduced) {
@@ -217,6 +219,7 @@ export function initPalette() {
   const show = () => {
     lastFocus = document.activeElement;
     root.hidden = false;
+    lenis?.stop();
     input.value = "";
     shown = cmds;
     sel = 0;
@@ -227,6 +230,7 @@ export function initPalette() {
   };
   const hide = () => {
     root.hidden = true;
+    lenis?.start();
     (lastFocus as HTMLElement | null)?.focus?.();
   };
   const run = (i: number) => {

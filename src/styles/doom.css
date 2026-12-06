@@ -204,6 +204,12 @@ html.no-motion .pano-progress { display: none; }
 .store-btn-doom:hover { box-shadow: 0 8px 0 var(--doom-violet-deep); }
 @media (max-width: 800px) { .doom-foot { grid-template-columns: 1fr; } }
 
+/* if the bundle never runs (blocked, failed to load), reveal the intro after the boot failsafe */
+html.js:not(.app) .doom-intro { animation: doom-failsafe 0s linear 12s forwards; }
+html.js:not(.app) .doom-iris-cream { animation: doom-failsafe-iris 0s linear 12s forwards; }
+@keyframes doom-failsafe { to { opacity: 1; } }
+@keyframes doom-failsafe-iris { to { clip-path: none; } }
+
 /* without JavaScript the hatch is already over */
 html:not(.js) .doom-iris { height: auto; }
 html:not(.js) .doom-iris-sticky { position: relative; height: 100svh; }
