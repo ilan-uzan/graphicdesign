@@ -56,11 +56,35 @@ function checkInlineScriptHashes(): Plugin {
   };
 }
 
+/* One page, one 12 kB (gzip) stylesheet: inlining it removes the only
+   render-blocking request. CSP already allows inline styles. */
+function inlineCss(): Plugin {
+  return {
+    name: "inline-css",
+    apply: "build",
+    enforce: "post",
+    generateBundle(_opts, bundle) {
+      const html = bundle["index.html"];
+      if (!html || html.type !== "asset") return;
+      let src = String(html.source);
+      for (const [name, file] of Object.entries(bundle)) {
+        if (!name.endsWith(".css") || file.type !== "asset") continue;
+        const tag = new RegExp(`<link rel="stylesheet"[^>]*href="/${name.replace(/[.]/g, "\\.")}"[^>]*>`);
+        if (!tag.test(src)) continue;
+        src = src.replace(tag, () => `<style>${String(file.source)}</style>`);
+        delete bundle[name];
+      }
+      html.source = src;
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [preloadFonts(), checkInlineScriptHashes()],
+  plugins: [preloadFonts(), checkInlineScriptHashes(), inlineCss()],
   build: {
     target: "es2022",
     assetsInlineLimit: 0,
+    sourcemap: true, // the repo is public anyway; lets Lighthouse and DevTools map the bundle
     chunkSizeWarningLimit: 900,
   },
   server: { port: 5199 },

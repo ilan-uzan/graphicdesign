@@ -1,4 +1,4 @@
-import { $, $$, gsap, reduced } from "./core";
+import { $, $$, gsap, perf, reduced } from "./core";
 
 export function initHero(onReady: () => void) {
   buildLadder();
@@ -77,7 +77,7 @@ export function intro() {
       chars.push(s);
     }
   });
-  if (reduced) return;
+  if (reduced || perf.low) return; // a slow device gets the page, not the entrance
   const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
   tl.from(chars, { yPercent: 115, duration: 1.3, stagger: 0.055 })
     .from(".hero-kicker", { opacity: 0, y: 14, duration: 0.9 }, 0.25)

@@ -14,20 +14,9 @@ export const isNarrow = () => window.innerWidth < 900;
    only when its inputs change. On when the browser can only draw WebGL in
    software (no GPU, or a blocklisted one: failIfMajorPerformanceCaveat), and
    switched on later by watchLowPower() if real frames turn out to be slow. */
-export const perf = { low: softwareGL() };
-
-function softwareGL() {
-  try {
-    const c = document.createElement("canvas");
-    const opts = { failIfMajorPerformanceCaveat: true };
-    const gl = (c.getContext("webgl2", opts) ?? c.getContext("webgl", opts)) as WebGLRenderingContext | null;
-    if (!gl) return true;
-    gl.getExtension("WEBGL_lose_context")?.loseContext(); // give the probe context back now
-    return false;
-  } catch {
-    return true;
-  }
-}
+export const perf = { low: document.documentElement.classList.contains("low-gl") };
+// index.html's inline script made the probe (failIfMajorPerformanceCaveat) before first paint,
+// so low-power devices skip the boot screen without ever showing it
 
 /** Once the page has settled, time 90 frames; a median slower than ~28 fps means low power. */
 export function watchLowPower() {

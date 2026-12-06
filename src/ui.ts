@@ -27,8 +27,8 @@ export function initBrief() {
       const n = spans.length;
       const head = self.progress * (n + 6);
       for (let i = 0; i < n; i++) {
-        // most words sit at 0.13 or 1 at any moment: only touch the ones changing
-        const o = Math.min(1, Math.max(0.13, (head - i) / 6)).toFixed(2);
+        // most words sit at 0.52 or 1 at any moment: only touch the ones changing
+        const o = Math.min(1, Math.max(0.52, (head - i) / 6)).toFixed(2);
         if (o !== shown[i]) spans[i].style.opacity = shown[i] = o;
       }
     },

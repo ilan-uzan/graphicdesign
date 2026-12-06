@@ -44,7 +44,7 @@ export function startHeroGL(onReady: () => void) {
   camera.rotation.order = "YXZ";
 
   // --- terrain
-  const geo = new THREE.PlaneGeometry(90, 110, 240, 260);
+  const geo = perf.low ? new THREE.PlaneGeometry(90, 110, 120, 130) : new THREE.PlaneGeometry(90, 110, 240, 260);
   geo.rotateX(-Math.PI / 2);
   geo.translate(0, 0, -45);
   const terrainMat = new THREE.ShaderMaterial({
