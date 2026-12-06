@@ -17,13 +17,27 @@ const WARN: Check = { id: "2.1-06", q: "If the app has a login, are demo account
 const STREAM_LINES = 132;
 
 let dataPromise: Promise<Data> | null = null;
-const loadData = () => (dataPromise ??= fetch("/data/preflight.json").then((r) => r.json()));
+const loadData = () =>
+  (dataPromise ??= fetch("/data/preflight.json")
+    .then((r) => {
+      if (!r.ok) throw new Error(`preflight.json ${r.status}`);
+      return r.json() as Promise<Data>;
+    })
+    .catch((err) => {
+      dataPromise = null; // let the next visit to the section try again
+      throw err;
+    }));
 
 export function initPreflight() {
   const section = $("#preflight");
   initCrt(section);
   whenNear(section, "150% 0px").then(async () => {
-    const data = await loadData();
+    let data: Data;
+    try {
+      data = await loadData();
+    } catch {
+      return; // the section keeps its static copy; nothing else on the page depends on it
+    }
     $('[data-pf="total"]').textContent = data.total.toLocaleString("en-US");
     initQuotes(data);
     initTerminal(data);
@@ -122,6 +136,7 @@ function initTerminal(data: Data) {
   const start = async () => {
     const id = ++run;
     body.textContent = "";
+    gsap.killTweensOf(counts); // a replay mid-run must not let the old N/A count keep animating
     Object.assign(counts, { pass: 0, fail: 0, na: 0, warn: 0 });
     paint();
     nodes.forEach((n) => n.classList.remove("is-on", "is-done"));
@@ -146,6 +161,7 @@ function initTerminal(data: Data) {
     phase("profile");
     line(["hi", "◆ profiler  "], ["", "login "], ["ok", "✓"], ["", "  subscriptions "], ["ok", "✓"], ["", "  camera "], ["ok", "✓"], ["", "  UGC "], ["dim", "–"], ["", "  kids "], ["dim", "–"], ["", "  location "], ["dim", "–"]);
     await tween("na", NA, 0.9);
+    if (stopped(id)) return;
     line(["dim", `            ${(data.total - NA).toLocaleString("en-US")} checks apply · ${NA} marked N/A with a reason`]);
     await wait(500);
     if (stopped(id)) return;
@@ -186,6 +202,7 @@ function initTerminal(data: Data) {
     phase("skeptic");
     line(["hi", "◆ skeptic   "], ["id", "5.1.1-02 "], ["", "no privacy link in Settings, onboarding or the paywall. "], ["bad", "Failure stands."]);
     await wait(900);
+    if (stopped(id)) return;
     line(["hi", "◆ skeptic   "], ["id", "SUBMIT-127 "], ["", "NSCameraUsageDescription is set through INFOPLIST_KEY in build settings. "], ["ok", "Overturned."]);
     counts.fail--;
     counts.pass++;
@@ -196,6 +213,7 @@ function initTerminal(data: Data) {
     phase("fix");
     line(["hi", "◆ fixer     "], ["id", "5.1.1-02 "], ["", "Settings › Privacy Policy link added on branch app-store-preflight/fixes"]);
     await wait(700);
+    if (stopped(id)) return;
     line(["hi", "◆ build     "], ["", "xcodebuild "], ["ok", "✓"], ["", "   re-verify 5.1.1-02 "], ["ok", "✓"]);
     counts.fail--;
     counts.pass++;

@@ -1,4 +1,4 @@
-import { $, $$, gsap, lenis, reduced } from "./core";
+import { $, $$, gsap, lenis, perf, reduced } from "./core";
 
 /* A thirty-second preflight squeezed into two: each line ticks when the thing
    it names is actually ready (fonts loaded, WebGL up). Once per session. */
@@ -15,7 +15,7 @@ export async function boot(glReady: Promise<void>) {
   // bundle arrives). If the bundle itself took this long, the visitor has
   // waited enough: open the canopy now instead of running the checklist.
   const slow = performance.now() > 6000;
-  if (reduced || seen || slow) {
+  if (reduced || perf.low || seen || slow) {
     html.classList.add("booted");
     try {
       sessionStorage.setItem(KEY, "1");

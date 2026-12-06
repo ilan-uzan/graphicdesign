@@ -3,6 +3,40 @@
    The four faces the boot screen and hero need first are preloaded by
    vite.config.ts. Generated from the @fontsource packages. */
 
+/* Metric-matched fallbacks for the two hero faces, so the swap to the web
+   font doesn't move anything (no layout shift). Measured in Chrome against
+   the loaded web fonts with canvas measureText: the hero line in
+   Instrument Serif vs Times New Roman, "ILAN UZAN" in Big Shoulders at
+   850 vs Arial Bold. Liberation Serif/Sans (Linux) and Tinos/Arimo
+   (ChromeOS) share the Times New Roman/Arial metrics. */
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  font-style: normal;
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('Tinos');
+  size-adjust: 82.34%;
+  ascent-override: 120.2%;
+  descent-override: 37.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  font-style: italic;
+  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'), local('Tinos Italic');
+  size-adjust: 85.77%;
+  ascent-override: 115.4%;
+  descent-override: 36.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Big Shoulders Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold');
+  font-weight: 100 900;
+  size-adjust: 67.85%;
+  ascent-override: 144.4%;
+  descent-override: 30.95%;
+  line-gap-override: 0%;
+}
+
 /* big-shoulders-display-latin-ext-wght-normal */
 @font-face {
   font-family: 'Big Shoulders Display Variable';

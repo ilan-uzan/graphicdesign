@@ -1,4 +1,4 @@
-import { $, $$, copy, finePointer, gsap, reduced, scrollToTarget, ScrollTrigger, state, toast, lerp } from "./core";
+import { $, $$, copy, finePointer, gsap, reduced, scrollToTarget, ScrollTrigger, state, toast, lerp, lenis } from "./core";
 
 /** The contact address lives once, in the page's contact link. */
 const contactAddress = () => ($<HTMLAnchorElement>(".land-mail-link")?.textContent ?? "").trim();
@@ -27,8 +27,8 @@ export function initBrief() {
       const n = spans.length;
       const head = self.progress * (n + 6);
       for (let i = 0; i < n; i++) {
-        // most words sit at 0.13 or 1 at any moment: only touch the ones changing
-        const o = Math.min(1, Math.max(0.13, (head - i) / 6)).toFixed(2);
+        // most words sit at 0.52 or 1 at any moment: only touch the ones changing
+        const o = Math.min(1, Math.max(0.52, (head - i) / 6)).toFixed(2);
         if (o !== shown[i]) spans[i].style.opacity = shown[i] = o;
       }
     },
@@ -38,12 +38,14 @@ export function initBrief() {
 /* ------------------------------------------------------------------ counters */
 export function initCounters() {
   $$("[data-count]").forEach((el) => {
+    const pad = Number(el.dataset.pad ?? 0);
+    const fmt = (v: number) => {
+      const s = Math.round(v).toLocaleString("en-US");
+      return pad ? s.padStart(pad, "0") : s;
+    };
+    // the HTML ships the real figure for crawlers and link previews; the count-up starts from zero
+    if (!reduced) el.textContent = fmt(0);
     const run = () => {
-      const pad = Number(el.dataset.pad ?? 0);
-      const fmt = (v: number) => {
-        const s = Math.round(v).toLocaleString("en-US");
-        return pad ? s.padStart(pad, "0") : s;
-      };
       // the target is read on every frame: the live star count can land mid-count
       const to = () => Number(el.dataset.count);
       if (reduced) {
@@ -198,6 +200,7 @@ export function initPalette() {
     list.innerHTML = "";
     shown.forEach((c, i) => {
       const li = document.createElement("li");
+      li.id = `palette-opt-${i}`;
       li.setAttribute("role", "option");
       li.setAttribute("aria-selected", String(i === sel));
       li.innerHTML = `<span class="pi"></span><span class="pl"></span><span class="pk"></span>`;
@@ -213,10 +216,14 @@ export function initPalette() {
       li.addEventListener("click", () => run(i));
       list.append(li);
     });
+    // the focus stays in the field; this tells a screen reader which option the arrows reached
+    if (shown[sel]) input.setAttribute("aria-activedescendant", `palette-opt-${sel}`);
+    else input.removeAttribute("aria-activedescendant");
   };
   const show = () => {
     lastFocus = document.activeElement;
     root.hidden = false;
+    lenis?.stop();
     input.value = "";
     shown = cmds;
     sel = 0;
@@ -227,6 +234,7 @@ export function initPalette() {
   };
   const hide = () => {
     root.hidden = true;
+    lenis?.start();
     (lastFocus as HTMLElement | null)?.focus?.();
   };
   const run = (i: number) => {

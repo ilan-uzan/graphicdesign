@@ -2,10 +2,10 @@
 <html lang="en" data-theme="night">
 <head>
   <meta charset="utf-8" />
-  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("iu-booted")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("booted")}catch(e){}</script>
+  <script>(function(){var h=document.documentElement,l=1;h.classList.add("js");try{var c=document.createElement("canvas"),o={failIfMajorPerformanceCaveat:true},g=c.getContext("webgl2",o)||c.getContext("webgl",o);if(g){l=0;var x=g.getExtension("WEBGL_lose_context");x&&x.loseContext()}}catch(e){}if(l)h.classList.add("low-gl");try{if(l||sessionStorage.getItem("iu-booted")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("booted")}catch(e){h.classList.add("booted")}})()</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Ilan Uzan · iOS Engineer</title>
-  <meta name="description" content="Ilan Uzan builds iPhone apps end to end. Kesef and DoomPush are live on the App Store; App Store Preflight is his open-source tool that checks apps against every App Review Guideline." />
+  <meta name="description" content="iOS engineer Ilan Uzan builds iPhone apps end to end: Kesef and DoomPush on the App Store, and App Store Preflight, an open-source App Review checker." />
   <link rel="canonical" href="https://ilanuzan.dev/" />
   <meta name="theme-color" content="#05070a" />
   <meta name="color-scheme" content="dark" />
@@ -15,13 +15,15 @@
   <meta property="og:url" content="https://ilanuzan.dev/" />
   <meta property="og:title" content="Ilan Uzan · iOS Engineer" />
   <meta property="og:description" content="Two apps live on the App Store and an open-source tool that checks yours before Apple does." />
-  <meta property="og:image" content="https://ilanuzan.dev/og.png" />
+  <meta property="og:image" content="https://ilanuzan.dev/og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="Ilan Uzan, iOS engineer: Kesef, DoomPush and App Store Preflight" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ilan Uzan · iOS Engineer" />
   <meta name="twitter:description" content="Two apps live on the App Store and an open-source tool that checks yours before Apple does." />
-  <meta name="twitter:image" content="https://ilanuzan.dev/og.png" />
+  <meta name="twitter:image" content="https://ilanuzan.dev/og.jpg" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -191,15 +193,15 @@
       <dl class="brief-stats">
         <div class="stat">
           <dt>Apps live on the App Store</dt>
-          <dd><span data-count="2" data-pad="2">00</span></dd>
+          <dd><span data-count="2" data-pad="2">02</span></dd>
         </div>
         <div class="stat">
           <dt>Checks in App Store Preflight, each quoting Apple</dt>
-          <dd><span data-count="1774">0</span></dd>
+          <dd><span data-count="1774">1,774</span></dd>
         </div>
         <div class="stat">
           <dt>Preflight stars on GitHub, live</dt>
-          <dd><span class="star" aria-hidden="true">★</span><span data-stars data-count="68">0</span></dd>
+          <dd><span class="star" aria-hidden="true">★</span><span data-stars data-count="73">73</span></dd>
         </div>
         <div class="stat">
           <dt>Languages I work in</dt>
@@ -276,16 +278,16 @@
         </div>
       </div>
 
-      <div class="filmstrip" aria-label="Kesef on the App Store">
+      <div class="filmstrip" role="region" aria-label="Kesef on the App Store">
         <div class="filmstrip-track">
-          <img src="/kesef/poster-0.webp" alt="App Store screenshot: A foldable in true 3D. Every angle is yours." width="600" height="1305" loading="lazy">
-          <img src="/kesef/ipad-0.webp" alt="App Store screenshot on iPad: Device mockups in seconds." width="900" height="1201" loading="lazy">
-          <img src="/kesef/poster-1.webp" alt="App Store screenshot: Set the hinge to any angle." width="600" height="1305" loading="lazy">
-          <img src="/kesef/ipad-1.webp" alt="App Store screenshot on iPad: Pixel perfect padding." width="900" height="1201" loading="lazy">
-          <img src="/kesef/poster-2.webp" alt="App Store screenshot: A film studio in your pocket." width="600" height="1305" loading="lazy">
-          <img src="/kesef/ipad-2.webp" alt="App Store screenshot on iPad: Animation feature, zero editing skills." width="900" height="1201" loading="lazy">
-          <img src="/kesef/poster-3.webp" alt="App Store screenshot: Pick a template. Make it yours." width="600" height="1305" loading="lazy">
-          <img src="/kesef/ipad-3.webp" alt="App Store screenshot on iPad: Built for creators." width="900" height="1201" loading="lazy">
+          <img src="/kesef/poster-0.webp" srcset="/kesef/poster-0-360.webp 360w, /kesef/poster-0.webp 600w" sizes="calc(56vh * 0.46)" alt="App Store screenshot: A foldable in true 3D. Every angle is yours." width="600" height="1304" loading="lazy">
+          <img src="/kesef/ipad-0.webp" srcset="/kesef/ipad-0-600.webp 600w, /kesef/ipad-0.webp 900w" sizes="calc(56vh * 0.75)" alt="App Store screenshot on iPad: Device mockups in seconds." width="900" height="1201" loading="lazy">
+          <img src="/kesef/poster-1.webp" srcset="/kesef/poster-1-360.webp 360w, /kesef/poster-1.webp 600w" sizes="calc(56vh * 0.46)" alt="App Store screenshot: Set the hinge to any angle." width="600" height="1304" loading="lazy">
+          <img src="/kesef/ipad-1.webp" srcset="/kesef/ipad-1-600.webp 600w, /kesef/ipad-1.webp 900w" sizes="calc(56vh * 0.75)" alt="App Store screenshot on iPad: Pixel perfect padding." width="900" height="1201" loading="lazy">
+          <img src="/kesef/poster-2.webp" srcset="/kesef/poster-2-360.webp 360w, /kesef/poster-2.webp 600w" sizes="calc(56vh * 0.46)" alt="App Store screenshot: A film studio in your pocket." width="600" height="1304" loading="lazy">
+          <img src="/kesef/ipad-2.webp" srcset="/kesef/ipad-2-600.webp 600w, /kesef/ipad-2.webp 900w" sizes="calc(56vh * 0.75)" alt="App Store screenshot on iPad: Animation feature, zero editing skills." width="900" height="1201" loading="lazy">
+          <img src="/kesef/poster-3.webp" srcset="/kesef/poster-3-360.webp 360w, /kesef/poster-3.webp 600w" sizes="calc(56vh * 0.46)" alt="App Store screenshot: Pick a template. Make it yours." width="600" height="1304" loading="lazy">
+          <img src="/kesef/ipad-3.webp" srcset="/kesef/ipad-3-600.webp 600w, /kesef/ipad-3.webp 900w" sizes="calc(56vh * 0.75)" alt="App Store screenshot on iPad: Built for creators." width="900" height="1201" loading="lazy">
         </div>
       </div>
 
@@ -356,8 +358,8 @@
               <div class="dp-bar"><i data-dp="bar"></i></div>
             </div>
             <div class="dp-evolve" role="status" aria-live="polite">
-              <h4 data-dp="evo-title">Evolved to Sprout!</h4>
-              <p data-dp="evo-sub">Wings are budding. Keep showing up.</p>
+              <h4 data-dp="evo-title"></h4>
+              <p data-dp="evo-sub"></p>
             </div>
             <div class="dp-shield" aria-hidden="true">
               <img src="/doom/ic_shield.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
@@ -473,7 +475,7 @@
         </div>
       </div>
 
-      <div class="quotes" aria-label="A sample of the Apple text Preflight quotes">
+      <div class="quotes" role="region" aria-label="A sample of the Apple text Preflight quotes">
         <div class="quotes-head">
           <h3>The one rule: nothing is invented.</h3>
           <p>Every check quotes Apple word for word, from the App Review Guidelines, App Store Connect Help and the developer documentation. CI fails if any of the 10,916 quoted passages doesn't appear verbatim in Apple's own text.</p>
@@ -491,7 +493,7 @@
         <div class="pf-cards">
           <a class="gh-card" href="https://github.com/ilan-uzan/app-store-preflight" target="_blank" rel="noopener">
             <span class="gh-name mono">ilan-uzan / app-store-preflight</span>
-            <span class="gh-row"><span>★ <b data-stars>68</b> stars</span><span>⑂ <b data-forks>8</b> forks</span><span>MIT</span></span>
+            <span class="gh-row"><span>★ <b data-stars>73</b> stars</span><span>⑂ <b data-forks>9</b> forks</span><span>MIT</span></span>
             <span class="gh-go">View on GitHub ↗</span>
           </a>
           <div class="pf-backtest">
@@ -549,8 +551,8 @@
   <div class="palette" id="palette" hidden>
     <div class="palette-backdrop" data-close-palette></div>
     <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command menu">
-      <input class="palette-input" type="text" placeholder="Where to?" aria-label="Search commands" autocomplete="off" spellcheck="false">
-      <ul class="palette-list" role="listbox"></ul>
+      <input class="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="Where to?" aria-label="Search commands" autocomplete="off" spellcheck="false">
+      <ul class="palette-list" id="palette-list" role="listbox" aria-label="Commands"></ul>
       <p class="palette-hint mono"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>↵</kbd> go · <kbd>esc</kbd> close</p>
     </div>
   </div>

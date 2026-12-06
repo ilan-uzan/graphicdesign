@@ -4,7 +4,7 @@
   --bg-2: #0a0d12;
   --ink: #ecebe6;
   --ink-2: #a3a8b0;
-  --ink-3: #636a74;
+  --ink-3: #80868f;
   --line: rgba(236, 235, 230, 0.12);
   --hud: #8dffb6;
   --hud-soft: rgba(141, 255, 182, 0.42);
@@ -32,8 +32,8 @@
   --term-bad: #ff6b5e;
   --term-warn: #ffb547;
 
-  --f-display: "Big Shoulders Display Variable", "Arial Narrow", Impact, sans-serif;
-  --f-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --f-display: "Big Shoulders Display Variable", "Big Shoulders Fallback", "Arial Narrow", Impact, sans-serif;
+  --f-serif: "Instrument Serif", "Instrument Serif Fallback", "Iowan Old Style", Georgia, serif;
   --f-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
   --f-body: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --f-round: ui-rounded, "SF Pro Rounded", "Nunito Variable", -apple-system, sans-serif;
@@ -218,6 +218,7 @@ html[data-theme="doom"] .waypoints { background: rgba(255, 255, 255, 0.72); }
 .waypoints a.is-on { color: var(--chrome-ink); background: color-mix(in srgb, var(--hud-c) 18%, transparent); }
 .waypoints a.is-on i { color: var(--hud-c); opacity: 1; }
 html.at-top .waypoints { transform: translate(-50%, 140%); opacity: 0; }
+html.at-top .waypoints:focus-within { transform: translate(-50%, 0); opacity: 1; }
 
 /* ------------------------------------------------------------------ HUD */
 .hud { position: fixed; inset: 0; z-index: 50; pointer-events: none; color: var(--hud-c); font-family: var(--f-mono); }

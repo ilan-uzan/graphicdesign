@@ -76,7 +76,9 @@
 @media (max-width: 900px) {
   .kesef-pin { --ktl-bottom: max(12px, env(safe-area-inset-bottom)); }
   .kesef-copy { top: auto; bottom: calc(var(--ktl-bottom) + 96px); transform: none; width: auto; right: var(--pad); gap: 14px; }
-  .kesef-head { display: none; }
+  /* hidden on phones, but kept for screen readers so the outline stays h1 → h2 → h3 */
+  .kesef-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .kesef-head .kesef-icon { display: none; }
   .kesef .sec-label { display: none; }
   .kesef-pin::after { background: linear-gradient(180deg, transparent 48%, rgba(13, 6, 4, 0.86) 66%, rgba(13, 6, 4, 0.94)); }
   .kshot h3 { font-size: 27px; }
@@ -124,7 +126,7 @@
 }
 .kesef .spec { border-color: rgba(246, 231, 223, 0.14); }
 .kesef .spec > div { border-color: rgba(246, 231, 223, 0.14); }
-.kesef .spec dt { color: rgba(246, 231, 223, 0.45); }
+.kesef .spec dt { color: rgba(246, 231, 223, 0.62); }
 .kesef .spec dd { color: #f6e7df; }
 .kesef .store-btn { background: var(--kesef); color: #1d0b05; }
 @media (max-width: 800px) { .kesef-specs { grid-template-columns: 1fr; } }

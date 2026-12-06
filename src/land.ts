@@ -71,7 +71,8 @@ export function initLand() {
   let bank = 0;
   let touched = false;
 
-  const draw = (t: number, dtMs: number) => {
+  const draw = (time: number, dtMs: number) => {
+    const t = reduced ? 0 : time; // reduced motion: no twinkle, no strobe
     const dt = Math.min(dtMs / 1000, 0.05);
     sp = damp(sp, p, 5, dt);
     dev = damp(dev, reduced ? 0 : clamp(state.vel * 0.05, -1.1, 1.4), 2.5, dt);
