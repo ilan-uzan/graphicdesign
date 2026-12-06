@@ -32,8 +32,8 @@
   --term-bad: #ff6b5e;
   --term-warn: #ffb547;
 
-  --f-display: "Big Shoulders Display Variable", "Arial Narrow", Impact, sans-serif;
-  --f-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --f-display: "Big Shoulders Display Variable", "Big Shoulders Fallback", "Arial Narrow", Impact, sans-serif;
+  --f-serif: "Instrument Serif", "Instrument Serif Fallback", "Iowan Old Style", Georgia, serif;
   --f-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
   --f-body: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --f-round: ui-rounded, "SF Pro Rounded", "Nunito Variable", -apple-system, sans-serif;
