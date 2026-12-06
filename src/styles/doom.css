@@ -29,7 +29,7 @@
 /* --- the playground */
 .doom-play { padding: clamp(90px, 14vh, 160px) var(--pad); max-width: 1340px; margin: 0 auto; }
 .doom-play-head { max-width: 720px; display: grid; gap: 14px; margin-bottom: 48px; }
-.doom-kicker { font-weight: 800; color: var(--doom-violet); text-transform: uppercase; letter-spacing: 0.08em; font-size: 14px; }
+.doom-kicker { font-weight: 800; color: var(--doom-violet-deep); text-transform: uppercase; letter-spacing: 0.08em; font-size: 14px; }
 .doom-play-head h3 { font-size: clamp(40px, 5vw, 72px); font-weight: 900; letter-spacing: -0.02em; }
 .doom-play-head p { font-size: 18px; color: var(--doom-ink-2); font-weight: 600; }
 .doom-play-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
@@ -137,7 +137,7 @@
 .dp-ladder li.is-reached img { filter: none; opacity: 1; }
 .dp-ladder li.is-current img { box-shadow: 0 0 0 3px var(--doom-violet); transform: scale(1.08); }
 .dp-ladder li.is-locked img { background: var(--doom-violet); filter: none; opacity: 0.7; }
-.dp-ladder em { font-style: normal; font-weight: 700; font-size: 10px; color: var(--doom-ink-2); opacity: 0.8; line-height: 1.2; }
+.dp-ladder em { font-style: normal; font-weight: 700; font-size: 10px; color: var(--doom-ink-2); line-height: 1.2; }
 
 @media (max-width: 900px) {
   .doom-play-grid { grid-template-columns: 1fr; }

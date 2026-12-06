@@ -200,6 +200,7 @@ export function initPalette() {
     list.innerHTML = "";
     shown.forEach((c, i) => {
       const li = document.createElement("li");
+      li.id = `palette-opt-${i}`;
       li.setAttribute("role", "option");
       li.setAttribute("aria-selected", String(i === sel));
       li.innerHTML = `<span class="pi"></span><span class="pl"></span><span class="pk"></span>`;
@@ -215,6 +216,9 @@ export function initPalette() {
       li.addEventListener("click", () => run(i));
       list.append(li);
     });
+    // the focus stays in the field; this tells a screen reader which option the arrows reached
+    if (shown[sel]) input.setAttribute("aria-activedescendant", `palette-opt-${sel}`);
+    else input.removeAttribute("aria-activedescendant");
   };
   const show = () => {
     lastFocus = document.activeElement;

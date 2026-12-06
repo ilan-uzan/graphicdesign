@@ -210,7 +210,7 @@ export function initKesef() {
         camZ: target.camZ,
       };
       Object.assign(pose, out);
-      scene!.render(dt, t, pose);
+      scene!.render(dt, reduced ? 0 : t, pose); // reduced motion: background holds still
     });
   });
 }

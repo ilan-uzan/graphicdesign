@@ -143,8 +143,18 @@ export function createKesefScene(canvas: HTMLCanvasElement, screens: string[]) {
 
   // --- phone pass
   const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  // the reflections are baked once; a lost GPU context (tab backgrounded on a phone, driver reset) wipes them
+  const bakeEnvironment = () => {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const room = new RoomEnvironment();
+    scene.environment?.dispose();
+    scene.environment = pmrem.fromScene(room, 0.04).texture;
+    room.dispose();
+    pmrem.dispose();
+  };
+  bakeEnvironment();
+  canvas.addEventListener("webglcontextlost", (e) => e.preventDefault()); // allow the browser to restore it
+  canvas.addEventListener("webglcontextrestored", bakeEnvironment);
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
   camera.position.set(0, 0, 7);
 

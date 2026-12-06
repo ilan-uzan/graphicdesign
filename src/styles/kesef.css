@@ -124,7 +124,7 @@
 }
 .kesef .spec { border-color: rgba(246, 231, 223, 0.14); }
 .kesef .spec > div { border-color: rgba(246, 231, 223, 0.14); }
-.kesef .spec dt { color: rgba(246, 231, 223, 0.45); }
+.kesef .spec dt { color: rgba(246, 231, 223, 0.62); }
 .kesef .spec dd { color: #f6e7df; }
 .kesef .store-btn { background: var(--kesef); color: #1d0b05; }
 @media (max-width: 800px) { .kesef-specs { grid-template-columns: 1fr; } }
