@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { perf } from "./core";
 
 /* A procedural iPhone (no model file to download) and Kesef's four
    background looks as one shader. Everything is driven from outside via
@@ -116,7 +117,7 @@ export type KesefScene = ReturnType<typeof createKesefScene>;
 
 export function createKesefScene(canvas: HTMLCanvasElement, screens: string[]) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 900 ? 1.5 : 1.75));
+  renderer.setPixelRatio(perf.low ? 1 : Math.min(window.devicePixelRatio, window.innerWidth < 900 ? 1.5 : 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -342,6 +343,7 @@ export function createKesefScene(canvas: HTMLCanvasElement, screens: string[]) {
   };
   resize();
   window.addEventListener("resize", resize);
+  const colorDone = () => Math.abs(bodyMat.color.r - finishTarget.r) + Math.abs(bodyMat.color.g - finishTarget.g) + Math.abs(bodyMat.color.b - finishTarget.b) < 0.002;
 
   return {
     setScreen(i: number) {
@@ -387,6 +389,10 @@ export function createKesefScene(canvas: HTMLCanvasElement, screens: string[]) {
       renderer.clear();
       renderer.render(bgScene, bgCam);
       renderer.render(scene, camera);
+    },
+    /** true once every transition (screen crossfade, background blend, finish colour) has landed */
+    idle() {
+      return mixT >= 1 && bgMix === 0 && colorDone();
     },
     resize,
   };

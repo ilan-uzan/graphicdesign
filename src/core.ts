@@ -10,6 +10,45 @@ export const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").mat
 export const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 export const isNarrow = () => window.innerWidth < 900;
 
+/* Low-power mode for the WebGL scenes: no ambient motion, and a frame is drawn
+   only when its inputs change. On when the browser can only draw WebGL in
+   software (no GPU, or a blocklisted one: failIfMajorPerformanceCaveat), and
+   switched on later by watchLowPower() if real frames turn out to be slow. */
+export const perf = { low: softwareGL() };
+
+function softwareGL() {
+  try {
+    const c = document.createElement("canvas");
+    const opts = { failIfMajorPerformanceCaveat: true };
+    const gl = (c.getContext("webgl2", opts) ?? c.getContext("webgl", opts)) as WebGLRenderingContext | null;
+    if (!gl) return true;
+    gl.getExtension("WEBGL_lose_context")?.loseContext(); // give the probe context back now
+    return false;
+  } catch {
+    return true;
+  }
+}
+
+/** Once the page has settled, time 90 frames; a median slower than ~28 fps means low power. */
+export function watchLowPower() {
+  if (perf.low) return;
+  const start = () => {
+    const samples: number[] = [];
+    const tick = (_t: number, dt: number) => {
+      if (document.visibilityState !== "visible") return;
+      samples.push(dt);
+      if (samples.length < 90) return;
+      gsap.ticker.remove(tick);
+      samples.sort((a, b) => a - b);
+      if (samples[45] > 36) perf.low = true;
+    };
+    gsap.ticker.add(tick);
+  };
+  const later = () => setTimeout(start, 1500);
+  if (document.readyState === "complete") later();
+  else window.addEventListener("load", later, { once: true });
+}
+
 export const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) =>
   root.querySelector(sel) as T;
 export const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) =>

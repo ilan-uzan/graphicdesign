@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { $, clamp, damp, mapRange, reduced, state, whileVisible, isNarrow } from "./core";
+import { $, clamp, damp, mapRange, perf, reduced, state, whileVisible, isNarrow } from "./core";
 
 /* The hero is a synthetic-vision display: contour-line terrain either side
    of a runway, a starfield, and the head-up symbology on top. Your pointer
@@ -36,7 +36,7 @@ export function startHeroGL(onReady: () => void) {
     onReady();
     return;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isNarrow() ? 1.5 : 1.75));
+  renderer.setPixelRatio(perf.low ? 1 : Math.min(window.devicePixelRatio, isNarrow() ? 1.5 : 1.75));
   renderer.setClearColor(TOP);
 
   const scene = new THREE.Scene();
@@ -153,6 +153,7 @@ export function startHeroGL(onReady: () => void) {
   // most of those change nothing, and setSize() would still reallocate the canvas.
   let heroH = 1;
   let sizeKey = "";
+  let lastDrawn = "";
   const resize = () => {
     const w = hero.clientWidth;
     const h = hero.clientHeight;
@@ -163,6 +164,7 @@ export function startHeroGL(onReady: () => void) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    lastDrawn = ""; // the new size needs a frame
   };
   resize();
   window.addEventListener("resize", resize);
@@ -177,7 +179,7 @@ export function startHeroGL(onReady: () => void) {
   let fx = 0;
   let fy = 0;
   let travel = 0;
-  let speed = reduced ? 0 : 1.2;
+  let speed = reduced || perf.low ? 0 : 1.2;
   let climb = 0;
 
   const frame = (_t: number, dtMs: number) => {
@@ -186,7 +188,7 @@ export function startHeroGL(onReady: () => void) {
     const heroP = clamp(state.y / heroH);
     climb = damp(climb, heroP, 6, dt);
 
-    const live = !reduced;
+    const live = !reduced && !perf.low;
     const bankTarget = live ? -state.mx * 0.32 : 0;
     const pitchTarget = live ? -state.my * 0.09 + climb * 0.16 : 0;
     bank = damp(bank, bankTarget, 2.4, dt);
@@ -204,8 +206,13 @@ export function startHeroGL(onReady: () => void) {
 
     terrainMat.uniforms.uTravel.value = travel;
     terrainMat.uniforms.uRunway.value = 1 - mapRange(climb, 0.35, 0.9);
-    skyMat.uniforms.uTime.value = live ? state.time : 0; // reduced motion: no twinkle
-    renderer.render(scene, camera);
+    skyMat.uniforms.uTime.value = live ? state.time : 0; // reduced motion / low power: no twinkle
+    // with nothing moving on its own, a frame is only worth drawing when the view changed
+    const view = `${climb.toFixed(4)} ${bank.toFixed(4)} ${pitch.toFixed(4)} ${travel.toFixed(4)}`;
+    if (live || view !== lastDrawn) {
+      renderer.render(scene, camera);
+      lastDrawn = view;
+    }
 
     // the HUD agrees with the camera: same bank, pitch in ladder units
     const deg = THREE.MathUtils.radToDeg;

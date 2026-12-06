@@ -5,7 +5,7 @@ import "./styles/kesef.css";
 import "./styles/doom.css";
 import "./styles/preflight.css";
 
-import { initScroll, initZones, ScrollTrigger, scrollToTarget } from "./core";
+import { initScroll, initZones, ScrollTrigger, scrollToTarget, watchLowPower } from "./core";
 import { initHud } from "./hud";
 import { initHero } from "./hero";
 import { boot } from "./boot";
@@ -49,6 +49,7 @@ initCursor();
 initPalette();
 initExtras();
 initRepoStats();
+watchLowPower();
 
 boot(glReady).then(() => {
   hero.intro();

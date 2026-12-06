@@ -1,4 +1,4 @@
-import { $, $$, damp, gsap, isNarrow, reduced, ScrollTrigger, scrollToTarget, state, whenNear, whileVisible, lerp } from "./core";
+import { $, $$, damp, gsap, isNarrow, perf, reduced, ScrollTrigger, scrollToTarget, state, whenNear, whileVisible, lerp } from "./core";
 
 /* Kesef's section is a Kesef Cinema timeline you scrub with the scroll
    wheel: four shots, a shot strip and a play bar, the same grammar as the app.
@@ -178,7 +178,9 @@ export function initKesef() {
     let smoothP = progress;
     let mx = 0;
     let my = 0;
+    let lastKey = "";
     whileVisible(pin, (t, dtMs) => {
+      const ambient = !reduced && !perf.low;
       const dt = Math.min(dtMs / 1000, 0.05);
       smoothP = damp(smoothP, progress, 7, dt);
       const target = poseAt(KEYS_WIDE, smoothP);
@@ -198,19 +200,23 @@ export function initKesef() {
         target.camZ *= fit;
         target.y += 0.12;
       }
-      mx = damp(mx, reduced ? 0 : state.mx, 3, dt);
-      my = damp(my, reduced ? 0 : state.my, 3, dt);
+      mx = damp(mx, ambient ? state.mx : 0, 3, dt);
+      my = damp(my, ambient ? state.my : 0, 3, dt);
       const out: Pose = {
         rx: target.rx + my * 0.1,
         ry: target.ry + mx * 0.22,
-        rz: target.rz + (reduced ? 0 : Math.sin(t * 0.8) * 0.015),
+        rz: target.rz + (ambient ? Math.sin(t * 0.8) * 0.015 : 0),
         x: target.x,
-        y: target.y + (reduced ? 0 : Math.sin(t * 1.1) * 0.04),
+        y: target.y + (ambient ? Math.sin(t * 1.1) * 0.04 : 0),
         z: target.z,
         camZ: target.camZ,
       };
       Object.assign(pose, out);
-      scene!.render(dt, reduced ? 0 : t, pose); // reduced motion: background holds still
+      // low power: nothing moves on its own, so draw only when the pose or a transition changed
+      const key = `${out.rx.toFixed(4)} ${out.ry.toFixed(4)} ${out.y.toFixed(4)} ${out.camZ.toFixed(4)} ${out.rz.toFixed(4)} ${out.x.toFixed(4)} ${window.innerWidth}x${window.innerHeight}`;
+      if (!ambient && key === lastKey && scene!.idle()) return;
+      lastKey = key;
+      scene!.render(dt, ambient ? t : 0, pose); // reduced motion / low power: background holds still
     });
   });
 }
