@@ -26,7 +26,11 @@ function preloadFonts(): Plugin {
           if (!file) throw new Error(`preload-first-paint-fonts: no bundled file for ${name}`);
           return {
             tag: "link",
-            attrs: { rel: "preload", href: `/${file}`, as: "font", type: "font/woff2", crossorigin: "" },
+            attrs: {
+              rel: "preload", href: `/${file}`, as: "font", type: "font/woff2", crossorigin: "",
+              // the two faces that set the hero's layout (it waits for them) go first
+              ...(/^(big-shoulders|instrument-serif)/.test(name) ? { fetchpriority: "high" } : {}),
+            },
             injectTo: "head" as const,
           };
         });

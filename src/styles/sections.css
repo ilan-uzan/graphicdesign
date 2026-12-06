@@ -8,7 +8,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text !important; }
   isolation: isolate;
 }
 .hero-gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
-/* the hero copy waits for its four (preloaded) faces, so the fallback-to-webfont
+/* the hero copy waits for the two (preloaded) faces that set its layout, so the fallback-to-webfont
    swap can't shift it; capped at 1.5 s. index.html adds html.fonts. */
 html.js:not(.fonts) .hero-inner { visibility: hidden; animation: hero-fonts-failsafe 0s linear 1.5s forwards; }
 @keyframes hero-fonts-failsafe { to { visibility: visible; } }
